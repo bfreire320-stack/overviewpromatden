@@ -1,26 +1,700 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Wrench,
+  Building2,
+  Headphones,
+  FileSearch,
+  ShoppingBag,
+  Cog,
+  ShieldCheck,
+  MapPin,
+  Award,
+  Sparkles,
+  Phone,
+  Mail,
+  Instagram,
+  Facebook,
+  Quote,
+  Star,
+} from "lucide-react";
+import { Navbar } from "@/components/Navbar";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { Reveal } from "@/components/Reveal";
+import { WHATSAPP_URL, INSTAGRAM_URL, FACEBOOK_URL } from "@/lib/constants";
+
+import heroClinic from "@/assets/hero-clinic.jpg";
+import pA200 from "@/assets/product-a200.jpg";
+import pA300 from "@/assets/product-a300.jpg";
+import pA400 from "@/assets/product-a400.jpg";
+import pColibri from "@/assets/product-colibri.jpg";
+import pS500 from "@/assets/product-s500.jpg";
+import pAutoclave from "@/assets/product-autoclave.jpg";
+import pCompressor from "@/assets/product-compressor.jpg";
+import pRvg from "@/assets/product-rvg.jpg";
+import pXray from "@/assets/product-xray.jpg";
+import g1 from "@/assets/gallery-1.jpg";
+import g2 from "@/assets/gallery-2.jpg";
+import g3 from "@/assets/gallery-3.jpg";
+import g4 from "@/assets/gallery-4.jpg";
+import g5 from "@/assets/gallery-5.jpg";
+import g6 from "@/assets/gallery-6.jpg";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Promatden SAC — Equipamiento Dental Profesional en Perú" },
+      {
+        name: "description",
+        content:
+          "Especialistas en unidades dentales, instalación, mantenimiento y equipamiento odontológico en todo el Perú. Más de 500 unidades instaladas.",
+      },
+      { property: "og:title", content: "Promatden SAC — Equipamiento Dental Profesional" },
+      {
+        property: "og:description",
+        content:
+          "Unidades dentales, autoclaves, compresoras y equipamiento médico de alta gama. Cotiza por WhatsApp.",
+      },
+      { property: "og:type", content: "website" },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
+const services = [
+  { icon: ShoppingBag, title: "Venta de Unidades Dentales", desc: "Equipos JOINCHAMP de alta gama con respaldo y garantía oficial." },
+  { icon: Building2, title: "Implementación de Clínicas", desc: "Proyectos llave en mano para clínicas modernas en todo el Perú." },
+  { icon: Cog, title: "Instalación Profesional", desc: "Técnicos certificados con experiencia en más de 500 instalaciones." },
+  { icon: Wrench, title: "Mantenimiento Técnico", desc: "Servicio preventivo y correctivo que prolonga la vida útil de tu equipo." },
+  { icon: Headphones, title: "Soporte Especializado", desc: "Asesoría continua post-venta con tiempos de respuesta inmediatos." },
+  { icon: FileSearch, title: "Cotizaciones Personalizadas", desc: "Diseñamos una propuesta a la medida de tu clínica y presupuesto." },
+];
+
+const products = [
+  { img: pA200, name: "Unidad Dental A200", tag: "Línea esencial", desc: "Confort y rendimiento para clínicas modernas." },
+  { img: pA300, name: "Unidad Dental A300", tag: "Línea avanzada", desc: "Diseño ergonómico con panel de control intuitivo." },
+  { img: pA400, name: "Unidad Dental A400", tag: "Línea premium", desc: "Tecnología integrada para máxima precisión clínica." },
+  { img: pColibri, name: "A400 Colibrí", tag: "Edición especial", desc: "Estética refinada con prestaciones de élite." },
+  { img: pS500, name: "Unidad Dental S500", tag: "Top de línea", desc: "Rendimiento profesional para procedimientos exigentes." },
+  { img: pAutoclave, name: "Autoclave Clase B", tag: "Esterilización", desc: "Ciclos certificados para máxima bioseguridad." },
+  { img: pCompressor, name: "Compresoras Romaqui", tag: "Soporte clínico", desc: "Aire limpio y constante para todo tu equipamiento." },
+  { img: pRvg, name: "Sensor Digital RVG", tag: "Imagenología", desc: "Imágenes radiográficas digitales de alta resolución." },
+  { img: pXray, name: "Rayos X Portátil RV-210RG", tag: "Diagnóstico", desc: "Movilidad y precisión para diagnóstico inmediato." },
+];
+
+const gallery = [
+  { img: g1, span: "row-span-2" },
+  { img: g2, span: "" },
+  { img: g3, span: "" },
+  { img: g4, span: "row-span-2" },
+  { img: g5, span: "" },
+  { img: g6, span: "" },
+];
+
+const reasons = [
+  { icon: MapPin, title: "Atención en todo el Perú", desc: "Cobertura nacional con equipos técnicos en las principales regiones." },
+  { icon: ShieldCheck, title: "Garantía y respaldo", desc: "Respaldo oficial JOINCHAMP y repuestos siempre disponibles." },
+  { icon: Sparkles, title: "Equipos modernos", desc: "Tecnología dental de última generación, importada directamente." },
+  { icon: Headphones, title: "Soporte técnico especializado", desc: "Equipo certificado con tiempos de respuesta líderes del sector." },
+  { icon: Cog, title: "Instalación profesional", desc: "Procesos auditados y entrega lista para operar desde el día uno." },
+  { icon: Award, title: "+500 instalaciones realizadas", desc: "Una trayectoria comprobada construida con clínicas líderes." },
+];
+
+const testimonials = [
+  { name: "Dra. Carla Mendoza", role: "Clínica Sonrisa Dental, Lima", text: "El equipo de Promatden hizo toda la implementación en tiempo récord. La unidad A400 es impresionante." },
+  { name: "Dr. Luis Cárdenas", role: "Centro Odontológico, Arequipa", text: "Soporte técnico inmediato y profesional. Llevamos años trabajando con ellos sin un solo inconveniente." },
+  { name: "Dra. María Quispe", role: "Odontoclínica, Cusco", text: "El nivel de detalle en la instalación y capacitación es propio de una marca premium. 100% recomendados." },
+];
+
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <WhatsAppFloat />
+
+      {/* HERO */}
+      <section
+        id="inicio"
+        className="relative min-h-[100svh] flex items-center overflow-hidden bg-gradient-hero"
+      >
+        <div className="absolute inset-0">
+          <img
+            src={heroClinic}
+            alt="Clínica dental moderna con equipamiento Promatden"
+            className="w-full h-full object-cover opacity-35"
+            width={1920}
+            height={1280}
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[oklch(0.16_0.12_260)]/85 via-[oklch(0.22_0.16_262)]/70 to-transparent" />
+          <div className="absolute inset-0 grid-pattern opacity-30" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-6 lg:px-10 pt-32 pb-20 w-full">
+          <div className="max-w-3xl">
+            <Reveal>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur border border-white/20 text-white/90 text-xs tracking-widest uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-[oklch(0.82_0.15_207)]" />
+                Distribuidor oficial JOINCHAMP — Perú
+              </div>
+            </Reveal>
+            <Reveal delay={120}>
+              <h1 className="mt-7 font-display font-bold text-white text-5xl md:text-7xl leading-[1.02] tracking-tight">
+                Equipamiento Dental{" "}
+                <span className="bg-gradient-to-r from-white to-[oklch(0.82_0.15_207)] bg-clip-text text-transparent">
+                  Profesional
+                </span>{" "}
+                para Clínicas Modernas
+              </h1>
+            </Reveal>
+            <Reveal delay={240}>
+              <p className="mt-7 text-lg md:text-xl text-white/75 max-w-2xl leading-relaxed">
+                Especialistas en unidades dentales, instalación, mantenimiento y equipamiento
+                odontológico en todo el Perú.
+              </p>
+            </Reveal>
+            <Reveal delay={360}>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-2 px-7 py-4 rounded-full bg-white text-primary font-medium shadow-elegant hover:shadow-glow transition-smooth hover:-translate-y-0.5"
+                >
+                  Solicitar Cotización
+                  <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                </a>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/30 text-white backdrop-blur bg-white/5 hover:bg-white/10 transition-smooth"
+                >
+                  Hablar por WhatsApp
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={500}>
+              <div className="mt-16 grid grid-cols-3 gap-6 max-w-xl">
+                {[
+                  { k: "+500", v: "Unidades instaladas" },
+                  { k: "+20", v: "Años de experiencia" },
+                  { k: "24", v: "Regiones atendidas" },
+                ].map((s) => (
+                  <div key={s.k}>
+                    <div className="text-3xl md:text-4xl font-display font-bold text-white">
+                      {s.k}
+                    </div>
+                    <div className="text-xs uppercase tracking-widest text-white/60 mt-1">
+                      {s.v}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* NOSOTROS */}
+      <section id="nosotros" className="py-28 md:py-36 bg-background">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+            <Reveal>
+              <div className="relative">
+                <div className="absolute -inset-6 bg-gradient-cyan opacity-20 blur-3xl rounded-full" />
+                <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-elegant">
+                  <img
+                    src={g1}
+                    alt="Clínica equipada por Promatden"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                    width={1024}
+                    height={1280}
+                  />
+                </div>
+                <div className="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-elegant p-6 max-w-[220px]">
+                  <div className="text-4xl font-display font-bold text-gradient">+500</div>
+                  <div className="text-sm text-muted-foreground mt-1">
+                    Unidades dentales instaladas en el Perú
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+            <Reveal delay={150}>
+              <div>
+                <div className="text-xs tracking-[0.22em] uppercase text-primary font-medium">
+                  Sobre Promatden
+                </div>
+                <h2 className="mt-4 text-4xl md:text-5xl font-display font-bold tracking-tight">
+                  Más de 500 unidades instaladas en el Perú
+                </h2>
+                <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+                  Desde 2005, en <strong className="text-foreground">Inversiones Promatden SAC</strong> somos
+                  importadores y distribuidores oficiales de la línea JOINCHAMP en el Perú.
+                  Especialistas en implementación de clínicas, instalación y soporte técnico
+                  odontológico de alto nivel.
+                </p>
+                <p className="mt-4 text-muted-foreground leading-relaxed">
+                  Acompañamos a profesionales y centros médicos en cada etapa: desde la selección
+                  del equipo ideal hasta la operación diaria de la clínica, con un estándar premium
+                  que se siente en cada detalle.
+                </p>
+                <ul className="mt-8 space-y-3">
+                  {[
+                    "Fundada en 2005 — más de dos décadas de trayectoria",
+                    "Importadores y distribuidores directos",
+                    "Línea oficial JOINCHAMP",
+                    "Implementación integral de clínicas dentales",
+                  ].map((t) => (
+                    <li key={t} className="flex items-start gap-3 text-foreground/80">
+                      <CheckCircle2 size={20} className="text-[oklch(0.62_0.18_220)] mt-0.5 shrink-0" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICIOS */}
+      <section id="servicios" className="py-28 md:py-36 bg-gradient-soft">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <Reveal>
+            <div className="max-w-2xl">
+              <div className="text-xs tracking-[0.22em] uppercase text-primary font-medium">
+                Nuestros Servicios
+              </div>
+              <h2 className="mt-4 text-4xl md:text-5xl font-display font-bold tracking-tight">
+                Soluciones integrales para tu clínica dental
+              </h2>
+              <p className="mt-5 text-lg text-muted-foreground">
+                Equipamos, instalamos y damos soporte a clínicas en todo el Perú con un estándar
+                médico de alta gama.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services.map((s, i) => (
+              <Reveal key={s.title} delay={i * 80}>
+                <div className="group h-full bg-white rounded-3xl p-8 border border-border/60 hover:border-transparent hover:shadow-elegant transition-smooth hover:-translate-y-1">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-primary grid place-items-center text-white shadow-card group-hover:shadow-glow transition-smooth">
+                    <s.icon size={22} />
+                  </div>
+                  <h3 className="mt-6 text-xl font-display font-semibold">{s.title}</h3>
+                  <p className="mt-3 text-muted-foreground leading-relaxed">{s.desc}</p>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-6 inline-flex items-center gap-1.5 text-sm text-primary font-medium opacity-0 group-hover:opacity-100 transition-smooth"
+                  >
+                    Conocer más <ArrowRight size={14} />
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCTOS */}
+      <section id="productos" className="py-28 md:py-36 bg-background">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div className="max-w-2xl">
+                <div className="text-xs tracking-[0.22em] uppercase text-primary font-medium">
+                  Catálogo
+                </div>
+                <h2 className="mt-4 text-4xl md:text-5xl font-display font-bold tracking-tight">
+                  Equipos dentales de alta gama
+                </h2>
+                <p className="mt-5 text-lg text-muted-foreground">
+                  Una selección curada de las mejores unidades dentales y equipamiento clínico.
+                </p>
+              </div>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="hidden md:inline-flex items-center gap-2 px-5 py-3 rounded-full border border-border text-foreground hover:bg-secondary transition-smooth"
+              >
+                Ver catálogo completo <ArrowRight size={16} />
+              </a>
+            </div>
+          </Reveal>
+
+          <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {products.map((p, i) => (
+              <Reveal key={p.name} delay={(i % 3) * 80}>
+                <div className="group rounded-3xl overflow-hidden bg-white border border-border/60 hover:shadow-elegant transition-smooth hover:-translate-y-1 h-full flex flex-col">
+                  <div className="aspect-[4/3] bg-gradient-soft overflow-hidden">
+                    <img
+                      src={p.img}
+                      alt={p.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-smooth duration-700"
+                      loading="lazy"
+                      width={1024}
+                      height={1024}
+                    />
+                  </div>
+                  <div className="p-7 flex-1 flex flex-col">
+                    <div className="text-[10px] tracking-[0.2em] uppercase text-[oklch(0.62_0.18_220)] font-medium">
+                      {p.tag}
+                    </div>
+                    <h3 className="mt-2 text-xl font-display font-semibold">{p.name}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">
+                      {p.desc}
+                    </p>
+                    <a
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-6 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:shadow-elegant transition-smooth"
+                    >
+                      Solicitar Información
+                      <ArrowRight size={14} />
+                    </a>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* GALERIA */}
+      <section id="galeria" className="py-28 md:py-36 bg-gradient-soft">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div className="max-w-2xl">
+                <div className="text-xs tracking-[0.22em] uppercase text-primary font-medium">
+                  Galería
+                </div>
+                <h2 className="mt-4 text-4xl md:text-5xl font-display font-bold tracking-tight">
+                  Clínicas e instalaciones reales
+                </h2>
+                <p className="mt-5 text-lg text-muted-foreground">
+                  Síguenos en redes sociales para ver nuestras últimas instalaciones, reels y
+                  novedades.
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-border hover:shadow-card transition-smooth"
+                >
+                  <Instagram size={18} /> Instagram
+                </a>
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-border hover:shadow-card transition-smooth"
+                >
+                  <Facebook size={18} /> Facebook
+                </a>
+              </div>
+            </div>
+          </Reveal>
+
+          <div className="mt-14 grid grid-cols-2 md:grid-cols-3 auto-rows-[220px] gap-5">
+            {gallery.map((g, i) => (
+              <Reveal key={i} delay={i * 60} className={g.span}>
+                <div className={`group relative overflow-hidden rounded-3xl shadow-card h-full`}>
+                  <img
+                    src={g.img}
+                    alt={`Instalación dental ${i + 1}`}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-smooth duration-700"
+                    loading="lazy"
+                    width={1024}
+                    height={1024}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-smooth" />
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHY US */}
+      <section className="py-28 md:py-36 bg-background">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <Reveal>
+            <div className="max-w-2xl">
+              <div className="text-xs tracking-[0.22em] uppercase text-primary font-medium">
+                ¿Por qué Promatden?
+              </div>
+              <h2 className="mt-4 text-4xl md:text-5xl font-display font-bold tracking-tight">
+                Calidad médica que se siente desde la primera consulta
+              </h2>
+            </div>
+          </Reveal>
+
+          <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border rounded-3xl overflow-hidden border border-border">
+            {reasons.map((r, i) => (
+              <Reveal key={r.title} delay={i * 70}>
+                <div className="bg-background p-10 h-full hover:bg-gradient-soft transition-smooth group">
+                  <r.icon size={28} className="text-[oklch(0.62_0.18_220)] group-hover:scale-110 transition-smooth" />
+                  <h3 className="mt-5 text-lg font-display font-semibold">{r.title}</h3>
+                  <p className="mt-2 text-muted-foreground leading-relaxed">{r.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="py-28 md:py-36 bg-gradient-hero text-white relative overflow-hidden">
+        <div className="absolute inset-0 grid-pattern opacity-20" />
+        <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+          <Reveal>
+            <div className="max-w-2xl">
+              <div className="text-xs tracking-[0.22em] uppercase text-[oklch(0.82_0.15_207)] font-medium">
+                Testimonios
+              </div>
+              <h2 className="mt-4 text-4xl md:text-5xl font-display font-bold tracking-tight">
+                Clínicas que confían en nosotros
+              </h2>
+            </div>
+          </Reveal>
+
+          <div className="mt-16 grid md:grid-cols-3 gap-6">
+            {testimonials.map((t, i) => (
+              <Reveal key={t.name} delay={i * 100}>
+                <div className="h-full bg-white/5 backdrop-blur border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-smooth">
+                  <Quote size={28} className="text-[oklch(0.82_0.15_207)]" />
+                  <p className="mt-5 text-white/85 leading-relaxed">"{t.text}"</p>
+                  <div className="mt-6 flex items-center gap-1">
+                    {Array.from({ length: 5 }).map((_, k) => (
+                      <Star key={k} size={14} className="fill-[oklch(0.82_0.15_207)] text-[oklch(0.82_0.15_207)]" />
+                    ))}
+                  </div>
+                  <div className="mt-4">
+                    <div className="font-semibold">{t.name}</div>
+                    <div className="text-sm text-white/60">{t.role}</div>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACTO */}
+      <section id="contacto" className="py-28 md:py-36 bg-background">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="grid lg:grid-cols-2 gap-16">
+            <Reveal>
+              <div>
+                <div className="text-xs tracking-[0.22em] uppercase text-primary font-medium">
+                  Contacto
+                </div>
+                <h2 className="mt-4 text-4xl md:text-5xl font-display font-bold tracking-tight">
+                  Conversemos sobre tu próxima clínica
+                </h2>
+                <p className="mt-5 text-lg text-muted-foreground">
+                  Nuestro equipo te responde por WhatsApp en minutos con una asesoría personalizada.
+                </p>
+
+                <div className="mt-10 space-y-4">
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-4 p-5 rounded-2xl border border-border hover:border-primary hover:shadow-card transition-smooth group"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-[oklch(0.68_0.17_145)] text-white grid place-items-center">
+                      <Phone size={20} />
+                    </div>
+                    <div className="flex-1">
+                      <div className="text-sm text-muted-foreground">WhatsApp</div>
+                      <div className="font-semibold">Escríbenos ahora</div>
+                    </div>
+                    <ArrowRight className="text-muted-foreground group-hover:translate-x-1 transition-transform" size={18} />
+                  </a>
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-4 p-5 rounded-2xl border border-border hover:border-primary hover:shadow-card transition-smooth"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[oklch(0.6_0.22_30)] to-[oklch(0.5_0.22_320)] text-white grid place-items-center">
+                      <Instagram size={20} />
+                    </div>
+                    <div className="flex-1">
+                      <div className="text-sm text-muted-foreground">Instagram</div>
+                      <div className="font-semibold">@promatden1</div>
+                    </div>
+                  </a>
+                  <a
+                    href={FACEBOOK_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-4 p-5 rounded-2xl border border-border hover:border-primary hover:shadow-card transition-smooth"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-[oklch(0.5_0.2_258)] text-white grid place-items-center">
+                      <Facebook size={20} />
+                    </div>
+                    <div className="flex-1">
+                      <div className="text-sm text-muted-foreground">Facebook</div>
+                      <div className="font-semibold">/promatdensac</div>
+                    </div>
+                  </a>
+                  <div className="flex items-center gap-4 p-5 rounded-2xl border border-border">
+                    <div className="w-12 h-12 rounded-xl bg-secondary text-primary grid place-items-center">
+                      <MapPin size={20} />
+                    </div>
+                    <div className="flex-1">
+                      <div className="text-sm text-muted-foreground">Cobertura</div>
+                      <div className="font-semibold">Atención en todo el Perú</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={150}>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  window.open(WHATSAPP_URL, "_blank");
+                }}
+                className="bg-gradient-soft rounded-3xl p-8 md:p-10 border border-border/60 shadow-card"
+              >
+                <h3 className="text-2xl font-display font-semibold">Solicita tu cotización</h3>
+                <p className="mt-2 text-muted-foreground text-sm">
+                  Completa el formulario y te contactaremos por WhatsApp.
+                </p>
+                <div className="mt-7 grid gap-4">
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <input
+                      required
+                      placeholder="Nombre completo"
+                      className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    />
+                    <input
+                      required
+                      placeholder="Teléfono"
+                      className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    />
+                  </div>
+                  <input
+                    type="email"
+                    placeholder="Correo electrónico"
+                    className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  />
+                  <input
+                    placeholder="Producto o servicio de interés"
+                    className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  />
+                  <textarea
+                    rows={4}
+                    placeholder="Cuéntanos sobre tu proyecto"
+                    className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+                  />
+                  <button
+                    type="submit"
+                    className="mt-2 inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-primary text-primary-foreground font-medium shadow-card hover:shadow-elegant transition-smooth"
+                  >
+                    Enviar y abrir WhatsApp <ArrowRight size={16} />
+                  </button>
+                  <p className="text-xs text-muted-foreground text-center flex items-center justify-center gap-1.5">
+                    <Mail size={12} /> Respuesta promedio: menos de 1 hora
+                  </p>
+                </div>
+              </form>
+            </Reveal>
+          </div>
+
+          <Reveal>
+            <div className="mt-20 rounded-3xl overflow-hidden border border-border h-80 bg-gradient-soft grid place-items-center">
+              <iframe
+                title="Ubicación Promatden"
+                className="w-full h-full"
+                src="https://www.google.com/maps?q=Lima+Peru&output=embed"
+                loading="lazy"
+              />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-[oklch(0.13_0.04_260)] text-white/80 pt-20 pb-10">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="grid md:grid-cols-4 gap-10">
+            <div className="md:col-span-2">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-gradient-cyan grid place-items-center">
+                  <span className="font-display font-bold text-[oklch(0.18_0.08_260)]">P</span>
+                </div>
+                <div>
+                  <div className="text-white font-display font-bold">Inversiones Promatden SAC</div>
+                  <div className="text-xs uppercase tracking-[0.18em] text-white/50">
+                    Dental Technology · Perú
+                  </div>
+                </div>
+              </div>
+              <p className="mt-5 max-w-md text-white/60 leading-relaxed">
+                Importadores y distribuidores oficiales JOINCHAMP. Equipamiento dental, instalación y
+                soporte técnico premium en todo el Perú.
+              </p>
+              <div className="mt-6 flex gap-3">
+                <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram"
+                   className="w-10 h-10 rounded-full border border-white/15 grid place-items-center hover:bg-white/10 transition-smooth">
+                  <Instagram size={16} />
+                </a>
+                <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label="Facebook"
+                   className="w-10 h-10 rounded-full border border-white/15 grid place-items-center hover:bg-white/10 transition-smooth">
+                  <Facebook size={16} />
+                </a>
+                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="WhatsApp"
+                   className="w-10 h-10 rounded-full border border-white/15 grid place-items-center hover:bg-white/10 transition-smooth">
+                  <Phone size={16} />
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <div className="text-white font-semibold mb-4">Navegación</div>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#nosotros" className="hover:text-white transition-smooth">Nosotros</a></li>
+                <li><a href="#servicios" className="hover:text-white transition-smooth">Servicios</a></li>
+                <li><a href="#productos" className="hover:text-white transition-smooth">Productos</a></li>
+                <li><a href="#galeria" className="hover:text-white transition-smooth">Galería</a></li>
+                <li><a href="#contacto" className="hover:text-white transition-smooth">Contacto</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <div className="text-white font-semibold mb-4">Productos</div>
+              <ul className="space-y-2 text-sm">
+                <li>Unidades dentales</li>
+                <li>Autoclaves Clase B</li>
+                <li>Compresoras</li>
+                <li>Imagenología digital</li>
+                <li>Implementación de clínicas</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-14 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/50">
+            <div>© {new Date().getFullYear()} Inversiones Promatden SAC. Todos los derechos reservados.</div>
+            <div>Diseñado con estándares premium · Hecho en Perú</div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
-}
-
-function Index() {
-  return <PlaceholderIndex />;
 }
