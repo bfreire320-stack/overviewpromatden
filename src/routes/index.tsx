@@ -27,6 +27,7 @@ import { Navbar } from "@/components/Navbar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Reveal } from "@/components/Reveal";
 import { WHATSAPP_URL, INSTAGRAM_URL, FACEBOOK_URL } from "@/lib/constants";
+import { MarqueeGallery } from "@/components/MarqueeGallery";
 
 import heroClinic from "@/assets/hero-clinic.jpg";
 import pA200 from "@/assets/product-a200.png";
@@ -549,8 +550,8 @@ function Home() {
                   Clínicas e instalaciones reales
                 </h2>
                 <p className="mt-5 text-lg text-muted-foreground">
-                  Síguenos en redes sociales para ver nuestras últimas instalaciones, reels y
-                  novedades.
+                  Conoce algunos de nuestros proyectos, instalaciones y equipamientos
+                  realizados en diferentes clínicas del Perú.
                 </p>
               </div>
               <div className="flex gap-3">
@@ -574,28 +575,8 @@ function Home() {
             </div>
           </Reveal>
 
-          <div className="mt-14 grid grid-cols-2 md:grid-cols-3 auto-rows-[220px] gap-5">
-            {gallery.map((g, i) => (
-              <Reveal key={i} delay={i * 60} className={g.span}>
-                <div className={`group relative overflow-hidden rounded-3xl shadow-card h-full`}>
-                  <img
-                    src={g.img}
-                    alt={`Instalación dental ${i + 1}`}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-smooth duration-700"
-                    loading="lazy"
-                    width={1024}
-                    height={1024}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-smooth" />
-                  <img
-                    src={logo}
-                    alt=""
-                    aria-hidden
-                    className="pointer-events-none absolute bottom-3 right-3 h-7 md:h-8 w-auto opacity-40 brightness-0 invert select-none drop-shadow"
-                  />
-                </div>
-              </Reveal>
-            ))}
+          <div className="mt-14">
+            <MarqueeGallery images={gallery} />
           </div>
         </div>
       </section>
