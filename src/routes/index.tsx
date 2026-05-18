@@ -373,12 +373,12 @@ function Home() {
                 </p>
               </div>
               <a
-                href={WHATSAPP_URL}
+                href="/catalogo-promatden-2026.pdf"
                 target="_blank"
                 rel="noreferrer"
                 className="hidden md:inline-flex items-center gap-2 px-5 py-3 rounded-full border border-border text-foreground hover:bg-secondary transition-smooth"
               >
-                Ver catálogo completo <ArrowRight size={16} />
+                Descargar catálogo PDF <ArrowRight size={16} />
               </a>
             </div>
           </Reveal>
