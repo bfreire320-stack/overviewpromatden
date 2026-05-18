@@ -18,7 +18,12 @@ import {
   Facebook,
   Quote,
   Star,
+  Landmark,
+  FileCheck2,
+  Truck,
+  PackageCheck,
 } from "lucide-react";
+import logo from "@/assets/logo-promatden.png";
 import { Navbar } from "@/components/Navbar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Reveal } from "@/components/Reveal";
@@ -147,12 +152,20 @@ const gallery = [
 ];
 
 const reasons = [
-  { icon: MapPin, title: "Atención en todo el Perú", desc: "Cobertura nacional con equipos técnicos en las principales regiones." },
-  { icon: ShieldCheck, title: "Garantía y respaldo", desc: "Respaldo oficial JOINCHAMP y repuestos siempre disponibles." },
-  { icon: Sparkles, title: "Equipos modernos", desc: "Tecnología dental de última generación, importada directamente." },
+  { icon: PackageCheck, title: "Repuestos originales de la marca", desc: "Stock permanente de repuestos originales JOINCHAMP que garantizan rendimiento y vida útil del equipo." },
+  { icon: MapPin, title: "Atención a nivel nacional", desc: "Cobertura en todo el Perú con equipos técnicos en las principales regiones." },
+  { icon: ShieldCheck, title: "Garantía y respaldo oficial", desc: "Respaldo directo de fábrica y trazabilidad completa de cada equipo instalado." },
   { icon: Headphones, title: "Soporte técnico especializado", desc: "Equipo certificado con tiempos de respuesta líderes del sector." },
   { icon: Cog, title: "Instalación profesional", desc: "Procesos auditados y entrega lista para operar desde el día uno." },
-  { icon: Award, title: "+500 instalaciones realizadas", desc: "Una trayectoria comprobada construida con clínicas líderes." },
+  { icon: Landmark, title: "Participación en licitaciones", desc: "Experiencia comprobada en proyectos del sector público y privado a nivel nacional." },
+];
+
+const trustBadges = [
+  { icon: PackageCheck, label: "Repuestos originales" },
+  { icon: Headphones, label: "Soporte técnico especializado" },
+  { icon: MapPin, label: "Atención a nivel nacional" },
+  { icon: Award, label: "+500 instalaciones" },
+  { icon: Landmark, label: "Licitaciones públicas y privadas" },
 ];
 
 const testimonials = [
