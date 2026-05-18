@@ -25,10 +25,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-smooth ${
+      className={`fixed top-0 inset-x-0 z-50 transition-smooth bg-white ${
         scrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-border/60"
-          : "bg-transparent"
+          ? "backdrop-blur-xl border-b border-border/60 shadow-card"
+          : "border-b border-border/40"
       }`}
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10 h-18 flex items-center justify-between py-4">
@@ -47,7 +47,7 @@ export function Navbar() {
             <a
               key={n.href}
               href={n.href}
-              className="text-sm text-foreground/80 hover:text-primary transition-smooth relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-primary hover:after:w-full after:transition-all"
+              className="text-sm font-medium text-primary/85 hover:text-primary transition-smooth relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-primary hover:after:w-full after:transition-all"
             >
               {n.label}
             </a>
@@ -67,7 +67,7 @@ export function Navbar() {
 
         <button
           aria-label="Menu"
-          className="lg:hidden p-2 rounded-lg text-foreground"
+          className="lg:hidden p-2 rounded-lg text-primary"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
