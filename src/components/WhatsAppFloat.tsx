@@ -5,7 +5,7 @@ export function WhatsAppFloat() {
     <a
       href={WHATSAPP_URL}
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
       aria-label="Chatear por WhatsApp"
       className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[oklch(0.68_0.17_145)] grid place-items-center text-white shadow-elegant animate-pulse-ring hover:scale-110 transition-smooth"
     >

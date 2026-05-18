@@ -291,7 +291,7 @@ function Home() {
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="group inline-flex items-center gap-2 px-7 py-4 rounded-full bg-white text-primary font-medium shadow-elegant hover:shadow-glow transition-smooth hover:-translate-y-0.5"
                 >
                   Solicitar Cotización
@@ -300,7 +300,7 @@ function Home() {
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/30 text-white backdrop-blur bg-white/5 hover:bg-white/10 transition-smooth"
                 >
                   Hablar por WhatsApp
@@ -444,7 +444,7 @@ function Home() {
                   <a
                     href={WHATSAPP_URL}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="mt-6 inline-flex items-center gap-1.5 text-sm text-primary font-medium opacity-0 group-hover:opacity-100 transition-smooth"
                   >
                     Conocer más <ArrowRight size={14} />
@@ -475,7 +475,7 @@ function Home() {
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="hidden md:inline-flex items-center gap-2 px-5 py-3 rounded-full border border-border text-foreground hover:bg-secondary transition-smooth"
               >
                 Solicitar Cotización <ArrowRight size={16} />
@@ -522,7 +522,7 @@ function Home() {
                     <a
                       href={WHATSAPP_URL}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="mt-7 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:shadow-elegant transition-smooth"
                     >
                       Solicitar Cotización
@@ -557,7 +557,7 @@ function Home() {
                 <a
                   href={INSTAGRAM_URL}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-border hover:shadow-card transition-smooth"
                 >
                   <Instagram size={18} /> Instagram
@@ -565,7 +565,7 @@ function Home() {
                 <a
                   href={FACEBOOK_URL}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-border hover:shadow-card transition-smooth"
                 >
                   <Facebook size={18} /> Facebook
@@ -622,7 +622,7 @@ function Home() {
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-primary text-primary-foreground font-medium shadow-card hover:shadow-elegant transition-smooth hover:-translate-y-0.5"
                 >
                   Solicitar propuesta institucional
@@ -741,7 +741,7 @@ function Home() {
                   <a
                     href={WHATSAPP_URL}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-4 p-5 rounded-2xl border border-border hover:border-primary hover:shadow-card transition-smooth group"
                   >
                     <div className="w-12 h-12 rounded-xl bg-[oklch(0.68_0.17_145)] text-white grid place-items-center">
@@ -756,7 +756,7 @@ function Home() {
                   <a
                     href={INSTAGRAM_URL}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-4 p-5 rounded-2xl border border-border hover:border-primary hover:shadow-card transition-smooth"
                   >
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[oklch(0.6_0.22_30)] to-[oklch(0.5_0.22_320)] text-white grid place-items-center">
@@ -770,7 +770,7 @@ function Home() {
                   <a
                     href={FACEBOOK_URL}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-4 p-5 rounded-2xl border border-border hover:border-primary hover:shadow-card transition-smooth"
                   >
                     <div className="w-12 h-12 rounded-xl bg-[oklch(0.5_0.2_258)] text-white grid place-items-center">
@@ -900,15 +900,15 @@ function Home() {
                 soporte técnico premium en todo el Perú.
               </p>
               <div className="mt-6 flex gap-3">
-                <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram"
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
                    className="w-10 h-10 rounded-full border border-white/15 grid place-items-center hover:bg-white/10 transition-smooth">
                   <Instagram size={16} />
                 </a>
-                <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label="Facebook"
+                <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook"
                    className="w-10 h-10 rounded-full border border-white/15 grid place-items-center hover:bg-white/10 transition-smooth">
                   <Facebook size={16} />
                 </a>
-                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="WhatsApp"
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
                    className="w-10 h-10 rounded-full border border-white/15 grid place-items-center hover:bg-white/10 transition-smooth">
                   <Phone size={16} />
                 </a>
