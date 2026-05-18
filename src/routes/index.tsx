@@ -483,14 +483,20 @@ function Home() {
             {products.map((p, i) => (
               <Reveal key={p.name} delay={(i % 3) * 80}>
                 <div className="group rounded-3xl overflow-hidden bg-white border border-border/60 hover:shadow-elegant transition-smooth hover:-translate-y-1 h-full flex flex-col">
-                  <div className="aspect-[4/3] bg-gradient-soft overflow-hidden">
+                  <div className="relative aspect-[4/3] bg-gradient-soft overflow-hidden">
                     <img
                       src={p.img}
                       alt={p.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-smooth duration-700"
+                      className="w-full h-full object-contain p-4 group-hover:scale-105 transition-smooth duration-700"
                       loading="lazy"
                       width={1024}
                       height={1024}
+                    />
+                    <img
+                      src={logo}
+                      alt=""
+                      aria-hidden
+                      className="pointer-events-none absolute bottom-3 right-3 h-7 md:h-8 w-auto opacity-25 mix-blend-multiply select-none"
                     />
                   </div>
                   <div className="p-7 flex-1 flex flex-col">
@@ -498,26 +504,24 @@ function Home() {
                       {p.tag}
                     </div>
                     <h3 className="mt-2 text-xl font-display font-semibold">{p.name}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                       {p.desc}
                     </p>
-                    <div className="mt-5 flex items-baseline gap-2">
-                      <span className="text-2xl font-display font-bold text-gradient">
-                        {p.price}
-                      </span>
-                      {p.price !== "Consultar" && (
-                        <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                          Soles
-                        </span>
-                      )}
-                    </div>
+                    <ul className="mt-5 space-y-2 flex-1">
+                      {p.highlights.slice(0, 4).map((h) => (
+                        <li key={h} className="flex items-start gap-2 text-sm text-foreground/80">
+                          <CheckCircle2 size={15} className="text-[oklch(0.62_0.18_220)] mt-0.5 shrink-0" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
                     <a
                       href={WHATSAPP_URL}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-6 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:shadow-elegant transition-smooth"
+                      className="mt-7 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:shadow-elegant transition-smooth"
                     >
-                      Solicitar Información
+                      Solicitar Cotización
                       <ArrowRight size={14} />
                     </a>
                   </div>
