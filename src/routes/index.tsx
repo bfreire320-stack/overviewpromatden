@@ -26,7 +26,7 @@ import logo from "@/assets/logo-promatden.png";
 import { Navbar } from "@/components/Navbar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Reveal } from "@/components/Reveal";
-import { WHATSAPP_URL, INSTAGRAM_URL, FACEBOOK_URL } from "@/lib/constants";
+import { WHATSAPP_URL, INSTAGRAM_URL, FACEBOOK_URL, buildWhatsAppUrl } from "@/lib/constants";
 
 import heroClinic from "@/assets/hero-clinic.jpg";
 import pA200 from "@/assets/product-a200.png";
