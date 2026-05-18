@@ -798,7 +798,27 @@ function Home() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  window.open(WHATSAPP_URL, "_blank");
+                  const f = e.currentTarget as HTMLFormElement;
+                  const data = new FormData(f);
+                  const nombre = (data.get("nombre") as string)?.trim() || "";
+                  const telefono = (data.get("telefono") as string)?.trim() || "";
+                  const email = (data.get("email") as string)?.trim() || "";
+                  const interes = (data.get("interes") as string)?.trim() || "";
+                  const proyecto = (data.get("proyecto") as string)?.trim() || "";
+                  const msg = [
+                    "Hola Promatden, quisiera solicitar una cotización.",
+                    "",
+                    `*Nombre:* ${nombre}`,
+                    `*Teléfono:* ${telefono}`,
+                    email ? `*Correo:* ${email}` : null,
+                    interes ? `*Interés:* ${interes}` : null,
+                    "",
+                    "*Proyecto:*",
+                    proyecto || "(sin descripción)",
+                  ]
+                    .filter(Boolean)
+                    .join("\n");
+                  window.open(buildWhatsAppUrl(msg), "_blank");
                 }}
                 className="bg-gradient-soft rounded-3xl p-8 md:p-10 border border-border/60 shadow-card"
               >
@@ -809,27 +829,38 @@ function Home() {
                 <div className="mt-7 grid gap-4">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <input
+                      name="nombre"
                       required
+                      maxLength={100}
                       placeholder="Nombre completo"
                       className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
                     />
                     <input
+                      name="telefono"
                       required
+                      maxLength={30}
                       placeholder="Teléfono"
                       className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
                     />
                   </div>
                   <input
+                    name="email"
                     type="email"
+                    maxLength={150}
                     placeholder="Correo electrónico"
                     className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
                   />
                   <input
+                    name="interes"
+                    maxLength={150}
                     placeholder="Producto o servicio de interés"
                     className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
                   />
                   <textarea
+                    name="proyecto"
+                    required
                     rows={4}
+                    maxLength={1000}
                     placeholder="Cuéntanos sobre tu proyecto"
                     className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
                   />
