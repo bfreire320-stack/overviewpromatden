@@ -576,49 +576,7 @@ function Home() {
         </div>
       </section>
 
-      {/* GALERIA */}
-      <section id="galeria" className="py-28 md:py-36 bg-gradient-soft">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div className="max-w-2xl">
-                <div className="text-xs tracking-[0.22em] uppercase text-primary font-medium">
-                  Galería
-                </div>
-                <h2 className="mt-4 text-4xl md:text-5xl font-display font-bold tracking-tight">
-                  Clínicas e instalaciones reales
-                </h2>
-                <p className="mt-5 text-lg text-muted-foreground">
-                  Conoce algunos de nuestros proyectos, instalaciones y equipamientos
-                  realizados en diferentes clínicas del Perú.
-                </p>
-              </div>
-              <div className="flex gap-3">
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-border hover:shadow-card transition-smooth"
-                >
-                  <Instagram size={18} /> Instagram
-                </a>
-                <a
-                  href={FACEBOOK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-border hover:shadow-card transition-smooth"
-                >
-                  <Facebook size={18} /> Facebook
-                </a>
-              </div>
-            </div>
-          </Reveal>
-
-          <div className="mt-14">
-            <MarqueeGallery images={gallery} />
-          </div>
-        </div>
-      </section>
+      <MarqueeGallery images={gallery} />
 
       {/* LICITACIONES */}
       <section id="licitaciones" className="py-28 md:py-36 bg-background relative overflow-hidden">
