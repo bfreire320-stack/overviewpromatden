@@ -29,15 +29,15 @@ import { Reveal } from "@/components/Reveal";
 import { WHATSAPP_URL, INSTAGRAM_URL, FACEBOOK_URL } from "@/lib/constants";
 
 import heroClinic from "@/assets/hero-clinic.jpg";
-import pA200 from "@/assets/product-a200.jpg";
-import pA300 from "@/assets/product-a300.jpg";
-import pA400 from "@/assets/product-a400.jpg";
-import pColibri from "@/assets/product-colibri.jpg";
-import pS500 from "@/assets/product-s500.jpg";
-import pAutoclave from "@/assets/product-autoclave.jpg";
-import pCompressor from "@/assets/product-compressor.jpg";
-import pRvg from "@/assets/product-rvg.jpg";
-import pXray from "@/assets/product-xray.jpg";
+import pA200 from "@/assets/product-a200.png";
+import pA300 from "@/assets/product-a300.png";
+import pA400 from "@/assets/product-a400.png";
+import pColibri from "@/assets/product-colibri.png";
+import pS500 from "@/assets/product-s500.png";
+import pAutoclave from "@/assets/product-autoclave.png";
+import pCompressor from "@/assets/product-compressor.png";
+import pRvg from "@/assets/product-rvg.png";
+import pXray from "@/assets/product-xray.png";
 import g1 from "@/assets/gallery-1.jpg";
 import g2 from "@/assets/gallery-2.jpg";
 import g3 from "@/assets/gallery-3.jpg";
@@ -80,64 +80,127 @@ const products = [
     img: pA200,
     name: "Unidad Dental A200",
     tag: "Línea esencial",
-    price: "S/ 8,900",
-    desc: "Reflector LED Dual de 8 focos con pantalla. Sillón con posición baja de 380 mm, capacidad 180 kg, escupidera cerámica giratoria y pedal multifuncional.",
+    desc: "Unidad dental moderna diseñada para clínicas odontológicas que buscan funcionalidad, comodidad y eficiencia operativa. Reflector LED dual de 8 focos, escupidera giratoria, pedal multifuncional y sistema ergonómico premium.",
+    highlights: [
+      "Reflector LED dual con sensor",
+      "Diseño ergonómico",
+      "Escupidera cerámica giratoria",
+      "Pedal multifuncional",
+      "Amplia bandeja de trabajo",
+      "Sistema moderno y elegante",
+    ],
   },
   {
     img: pA300,
     name: "Unidad Dental A300",
     tag: "Línea avanzada",
-    price: "S/ 10,500",
-    desc: "Doble bandeja de trabajo, 3 memorias de posición, reflector LED de 8 focos con sensor de mano, 2 botellas de agua, negatoscopio y calentador de agua.",
+    desc: "Experiencia avanzada para clínicas modernas: doble bandeja de trabajo, sistema de agua dual, controles inteligentes y diseño optimizado para procedimientos odontológicos profesionales.",
+    highlights: [
+      "Doble bandeja de trabajo",
+      "3 memorias de posición",
+      "Reflector LED dual",
+      "Sistema de agua dual",
+      "Panel para asistenta",
+      "Motores silenciosos",
+    ],
   },
   {
     img: pA400,
     name: "Unidad Dental A400",
     tag: "Línea premium",
-    price: "S/ 11,500",
-    desc: "Control táctil en plexiglass, cargador inalámbrico y USB, escupidera giratoria extraíble, dispensador de vasos y sistema de desinfección automática.",
+    desc: "Unidad dental premium con control táctil en plexiglass, sistema de desinfección automática y múltiples funciones inteligentes. Tecnología, comodidad y estética moderna en un solo equipo.",
+    highlights: [
+      "Control táctil inteligente",
+      "Sistema de desinfección automática",
+      "Reflector LED dual de 8 focos",
+      "Cargador inalámbrico",
+      "Pantalla digital",
+      "Escupidera giratoria desmontable",
+    ],
   },
   {
     img: pColibri,
     name: "Unidad Dental A400 Colibrí",
     tag: "Edición especial",
-    price: "S/ 13,000",
-    desc: "Versión Colibrí del A400: estética refinada con prestaciones premium para clínicas de alto estándar.",
+    desc: "Modelo multifuncional de alta gama con control táctil, cargador inalámbrico, motores silenciosos y componentes premium enfocados en comodidad, higiene y rendimiento.",
+    highlights: [
+      "Diseño premium multifuncional",
+      "Control touch",
+      "Reflector LED inteligente",
+      "Sistema de desinfección",
+      "Visor de rayos X integrado",
+      "Garantía de 18 meses en repuestos",
+    ],
   },
   {
     img: pS500,
-    name: "Unidad Dental S500",
+    name: "Unidad Dental S500 Alta Gama",
     tag: "Alta gama",
-    price: "S/ 13,500",
-    desc: "Top de línea con luz ambiental para escupidera, pantalla de temperatura del agua, control táctil, espejo para paciente y arranque suave sincronizado.",
+    desc: "Línea premium de equipamiento odontológico con acabados modernos, control táctil y máxima comodidad para clínicas de alta exigencia.",
+    highlights: [
+      "Línea alta gama",
+      "Movimiento sincronizado suave",
+      "Cargador inalámbrico",
+      "Escupidera de porcelana",
+      "Luz ambiental integrada",
+      "Control táctil moderno",
+    ],
   },
   {
     img: pAutoclave,
-    name: "Autoclave Clase B — ZC 22B",
+    name: "Autoclave Clase B",
     tag: "Esterilización",
-    price: "S/ 6,200",
-    desc: "Clase B europea, 22 LTS. Cámara de acero quirúrgico 250×450 mm, pantalla táctil HD en tiempo real, 2200 W, 220 V.",
+    desc: "Equipo de esterilización profesional diseñado para procesos seguros y eficientes. Pantalla táctil HD, almacenamiento de información y múltiples programas de esterilización.",
+    highlights: [
+      "Esterilización Clase B Europea",
+      "Pantalla táctil HD",
+      "5 programas de esterilización",
+      "Cámara de acero quirúrgico",
+      "Impresora incorporada",
+      "Capacidad de 22 litros",
+    ],
   },
   {
     img: pCompressor,
-    name: "Compresora Romaqui 60 L — 1HP",
+    name: "Compresoras Romaqui",
     tag: "Soporte clínico",
-    price: "Consultar",
-    desc: "Compresora silenciosa de 60 litros con válvula de seguridad y de purga, ruedas para fácil transporte. Dimensiones 41×41×72 cm. 1 año de garantía.",
+    desc: "Compresoras odontológicas diseñadas para brindar rendimiento confiable, bajo mantenimiento y funcionamiento eficiente para clínicas dentales modernas.",
+    highlights: [
+      "Modelos de 42L, 50L y 60L",
+      "Motores de alto rendimiento",
+      "Filtro para impurezas",
+      "Válvula de seguridad",
+      "Fácil transporte",
+      "1 año de garantía",
+    ],
   },
   {
     img: pRvg,
-    name: "Sensor Digital RVG Pluto",
+    name: "Sensor Digital RVG",
     tag: "Imagenología",
-    price: "S/ 2,800",
-    desc: "Diseño delgado y ergonómico con bordes suaves, conexión USB 2.0 y clasificación IP68 para máxima durabilidad clínica.",
+    desc: "Sensor intraoral digital con tecnología CMOS APS diseñado para capturas rápidas, precisas y de alta calidad en radiología dental.",
+    highlights: [
+      "Tecnología CMOS APS",
+      "Diseño ergonómico",
+      "Compatible con múltiples rayos X",
+      "Conexión USB 2.0",
+      "Alta durabilidad IP68",
+      "Imágenes digitales de alta precisión",
+    ],
   },
   {
     img: pXray,
     name: "Rayos X Portátil RV-210RG",
     tag: "Diagnóstico",
-    price: "S/ 2,800",
-    desc: "Equipo portátil con mejor calidad de imagen y menor dosis de radiación. Ideal para diagnóstico clínico inmediato.",
+    desc: "Equipo portátil de rayos X diseñado para brindar movilidad, facilidad de uso y capturas rápidas de imágenes dentales con excelente calidad y baja exposición a radiación.",
+    highlights: [
+      "Diseño portátil y compacto",
+      "Baja dosis de radiación",
+      "Captura rápida y eficiente",
+      "Fácil operación",
+      "Ajuste flexible de ángulos",
+      "Ideal para distintas necesidades odontológicas",
+    ],
   },
 ];
 
@@ -406,12 +469,12 @@ function Home() {
                 </p>
               </div>
               <a
-                href="/catalogo-promatden-2026.pdf"
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="hidden md:inline-flex items-center gap-2 px-5 py-3 rounded-full border border-border text-foreground hover:bg-secondary transition-smooth"
               >
-                Descargar catálogo PDF <ArrowRight size={16} />
+                Solicitar Cotización <ArrowRight size={16} />
               </a>
             </div>
           </Reveal>
@@ -420,14 +483,20 @@ function Home() {
             {products.map((p, i) => (
               <Reveal key={p.name} delay={(i % 3) * 80}>
                 <div className="group rounded-3xl overflow-hidden bg-white border border-border/60 hover:shadow-elegant transition-smooth hover:-translate-y-1 h-full flex flex-col">
-                  <div className="aspect-[4/3] bg-gradient-soft overflow-hidden">
+                  <div className="relative aspect-[4/3] bg-gradient-soft overflow-hidden">
                     <img
                       src={p.img}
                       alt={p.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-smooth duration-700"
+                      className="w-full h-full object-contain p-4 group-hover:scale-105 transition-smooth duration-700"
                       loading="lazy"
                       width={1024}
                       height={1024}
+                    />
+                    <img
+                      src={logo}
+                      alt=""
+                      aria-hidden
+                      className="pointer-events-none absolute bottom-3 right-3 h-7 md:h-8 w-auto opacity-25 mix-blend-multiply select-none"
                     />
                   </div>
                   <div className="p-7 flex-1 flex flex-col">
@@ -435,26 +504,24 @@ function Home() {
                       {p.tag}
                     </div>
                     <h3 className="mt-2 text-xl font-display font-semibold">{p.name}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                       {p.desc}
                     </p>
-                    <div className="mt-5 flex items-baseline gap-2">
-                      <span className="text-2xl font-display font-bold text-gradient">
-                        {p.price}
-                      </span>
-                      {p.price !== "Consultar" && (
-                        <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                          Soles
-                        </span>
-                      )}
-                    </div>
+                    <ul className="mt-5 space-y-2 flex-1">
+                      {p.highlights.slice(0, 4).map((h) => (
+                        <li key={h} className="flex items-start gap-2 text-sm text-foreground/80">
+                          <CheckCircle2 size={15} className="text-[oklch(0.62_0.18_220)] mt-0.5 shrink-0" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
                     <a
                       href={WHATSAPP_URL}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-6 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:shadow-elegant transition-smooth"
+                      className="mt-7 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:shadow-elegant transition-smooth"
                     >
-                      Solicitar Información
+                      Solicitar Cotización
                       <ArrowRight size={14} />
                     </a>
                   </div>
@@ -516,6 +583,12 @@ function Home() {
                     height={1024}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-smooth" />
+                  <img
+                    src={logo}
+                    alt=""
+                    aria-hidden
+                    className="pointer-events-none absolute bottom-3 right-3 h-7 md:h-8 w-auto opacity-40 brightness-0 invert select-none drop-shadow"
+                  />
                 </div>
               </Reveal>
             ))}
