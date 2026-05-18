@@ -44,6 +44,8 @@ import g3 from "@/assets/gallery-3.jpg";
 import g4 from "@/assets/gallery-4.jpg";
 import g5 from "@/assets/gallery-5.jpg";
 import g6 from "@/assets/gallery-6.jpg";
+import g7 from "@/assets/gallery-7.jpg";
+import g8 from "@/assets/gallery-8.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -205,11 +207,13 @@ const products = [
 ];
 
 const gallery = [
-  { img: g1, span: "row-span-2" },
-  { img: g2, span: "" },
+  { img: g2, span: "row-span-2" },
   { img: g3, span: "" },
-  { img: g4, span: "row-span-2" },
-  { img: g5, span: "" },
+  { img: g4, span: "" },
+  { img: g5, span: "row-span-2" },
+  { img: g1, span: "" },
+  { img: g8, span: "" },
+  { img: g7, span: "" },
   { img: g6, span: "" },
 ];
 
