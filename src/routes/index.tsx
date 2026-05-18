@@ -72,15 +72,69 @@ const services = [
 ];
 
 const products = [
-  { img: pA200, name: "Unidad Dental A200", tag: "Línea esencial", desc: "Confort y rendimiento para clínicas modernas." },
-  { img: pA300, name: "Unidad Dental A300", tag: "Línea avanzada", desc: "Diseño ergonómico con panel de control intuitivo." },
-  { img: pA400, name: "Unidad Dental A400", tag: "Línea premium", desc: "Tecnología integrada para máxima precisión clínica." },
-  { img: pColibri, name: "A400 Colibrí", tag: "Edición especial", desc: "Estética refinada con prestaciones de élite." },
-  { img: pS500, name: "Unidad Dental S500", tag: "Top de línea", desc: "Rendimiento profesional para procedimientos exigentes." },
-  { img: pAutoclave, name: "Autoclave Clase B", tag: "Esterilización", desc: "Ciclos certificados para máxima bioseguridad." },
-  { img: pCompressor, name: "Compresoras Romaqui", tag: "Soporte clínico", desc: "Aire limpio y constante para todo tu equipamiento." },
-  { img: pRvg, name: "Sensor Digital RVG", tag: "Imagenología", desc: "Imágenes radiográficas digitales de alta resolución." },
-  { img: pXray, name: "Rayos X Portátil RV-210RG", tag: "Diagnóstico", desc: "Movilidad y precisión para diagnóstico inmediato." },
+  {
+    img: pA200,
+    name: "Unidad Dental A200",
+    tag: "Línea esencial",
+    price: "S/ 8,900",
+    desc: "Reflector LED Dual de 8 focos con pantalla. Sillón con posición baja de 380 mm, capacidad 180 kg, escupidera cerámica giratoria y pedal multifuncional.",
+  },
+  {
+    img: pA300,
+    name: "Unidad Dental A300",
+    tag: "Línea avanzada",
+    price: "S/ 10,500",
+    desc: "Doble bandeja de trabajo, 3 memorias de posición, reflector LED de 8 focos con sensor de mano, 2 botellas de agua, negatoscopio y calentador de agua.",
+  },
+  {
+    img: pA400,
+    name: "Unidad Dental A400",
+    tag: "Línea premium",
+    price: "S/ 11,500",
+    desc: "Control táctil en plexiglass, cargador inalámbrico y USB, escupidera giratoria extraíble, dispensador de vasos y sistema de desinfección automática.",
+  },
+  {
+    img: pColibri,
+    name: "Unidad Dental A400 Colibrí",
+    tag: "Edición especial",
+    price: "S/ 13,000",
+    desc: "Versión Colibrí del A400: estética refinada con prestaciones premium para clínicas de alto estándar.",
+  },
+  {
+    img: pS500,
+    name: "Unidad Dental S500",
+    tag: "Alta gama",
+    price: "S/ 13,500",
+    desc: "Top de línea con luz ambiental para escupidera, pantalla de temperatura del agua, control táctil, espejo para paciente y arranque suave sincronizado.",
+  },
+  {
+    img: pAutoclave,
+    name: "Autoclave Clase B — ZC 22B",
+    tag: "Esterilización",
+    price: "S/ 6,200",
+    desc: "Clase B europea, 22 LTS. Cámara de acero quirúrgico 250×450 mm, pantalla táctil HD en tiempo real, 2200 W, 220 V.",
+  },
+  {
+    img: pCompressor,
+    name: "Compresora Romaqui 60 L — 1HP",
+    tag: "Soporte clínico",
+    price: "Consultar",
+    desc: "Compresora silenciosa de 60 litros con válvula de seguridad y de purga, ruedas para fácil transporte. Dimensiones 41×41×72 cm. 1 año de garantía.",
+  },
+  {
+    img: pRvg,
+    name: "Sensor Digital RVG Pluto",
+    tag: "Imagenología",
+    price: "S/ 2,800",
+    desc: "Diseño delgado y ergonómico con bordes suaves, conexión USB 2.0 y clasificación IP68 para máxima durabilidad clínica.",
+  },
+  {
+    img: pXray,
+    name: "Rayos X Portátil RV-210RG",
+    tag: "Diagnóstico",
+    price: "S/ 2,800",
+    desc: "Equipo portátil con mejor calidad de imagen y menor dosis de radiación. Ideal para diagnóstico clínico inmediato.",
+  },
 ];
 
 const gallery = [
@@ -319,12 +373,12 @@ function Home() {
                 </p>
               </div>
               <a
-                href={WHATSAPP_URL}
+                href="/catalogo-promatden-2026.pdf"
                 target="_blank"
                 rel="noreferrer"
                 className="hidden md:inline-flex items-center gap-2 px-5 py-3 rounded-full border border-border text-foreground hover:bg-secondary transition-smooth"
               >
-                Ver catálogo completo <ArrowRight size={16} />
+                Descargar catálogo PDF <ArrowRight size={16} />
               </a>
             </div>
           </Reveal>
@@ -351,6 +405,16 @@ function Home() {
                     <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">
                       {p.desc}
                     </p>
+                    <div className="mt-5 flex items-baseline gap-2">
+                      <span className="text-2xl font-display font-bold text-gradient">
+                        {p.price}
+                      </span>
+                      {p.price !== "Consultar" && (
+                        <span className="text-xs uppercase tracking-widest text-muted-foreground">
+                          Soles
+                        </span>
+                      )}
+                    </div>
                     <a
                       href={WHATSAPP_URL}
                       target="_blank"
