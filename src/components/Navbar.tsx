@@ -58,7 +58,7 @@ export function Navbar() {
           <a
             href={WHATSAPP_URL}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-medium shadow-card hover:shadow-elegant transition-smooth hover:-translate-y-0.5"
           >
             Cotizar ahora
@@ -90,7 +90,7 @@ export function Navbar() {
             <a
               href={WHATSAPP_URL}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="mt-2 text-center py-3 rounded-full bg-primary text-primary-foreground font-medium"
             >
               Cotizar ahora
