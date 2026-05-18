@@ -357,6 +357,12 @@ function Home() {
                 Equipamos, instalamos y damos soporte a clínicas en todo el Perú con un estándar
                 médico de alta gama.
               </p>
+              <div className="mt-7 inline-flex items-center gap-3 px-5 py-3 rounded-full bg-white border border-border shadow-card">
+                <PackageCheck size={18} className="text-[oklch(0.62_0.18_220)]" />
+                <span className="text-sm font-medium text-foreground">
+                  Contamos con <strong className="text-primary">repuestos originales</strong> de la marca
+                </span>
+              </div>
             </div>
           </Reveal>
 
