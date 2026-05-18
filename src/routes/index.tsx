@@ -11,14 +11,18 @@ import {
   ShieldCheck,
   MapPin,
   Award,
-  Sparkles,
   Phone,
   Mail,
   Instagram,
   Facebook,
   Quote,
   Star,
+  Landmark,
+  FileCheck2,
+  Truck,
+  PackageCheck,
 } from "lucide-react";
+import logo from "@/assets/logo-promatden.png";
 import { Navbar } from "@/components/Navbar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Reveal } from "@/components/Reveal";
@@ -147,12 +151,20 @@ const gallery = [
 ];
 
 const reasons = [
-  { icon: MapPin, title: "Atención en todo el Perú", desc: "Cobertura nacional con equipos técnicos en las principales regiones." },
-  { icon: ShieldCheck, title: "Garantía y respaldo", desc: "Respaldo oficial JOINCHAMP y repuestos siempre disponibles." },
-  { icon: Sparkles, title: "Equipos modernos", desc: "Tecnología dental de última generación, importada directamente." },
+  { icon: PackageCheck, title: "Repuestos originales de la marca", desc: "Stock permanente de repuestos originales JOINCHAMP que garantizan rendimiento y vida útil del equipo." },
+  { icon: MapPin, title: "Atención a nivel nacional", desc: "Cobertura en todo el Perú con equipos técnicos en las principales regiones." },
+  { icon: ShieldCheck, title: "Garantía y respaldo oficial", desc: "Respaldo directo de fábrica y trazabilidad completa de cada equipo instalado." },
   { icon: Headphones, title: "Soporte técnico especializado", desc: "Equipo certificado con tiempos de respuesta líderes del sector." },
   { icon: Cog, title: "Instalación profesional", desc: "Procesos auditados y entrega lista para operar desde el día uno." },
-  { icon: Award, title: "+500 instalaciones realizadas", desc: "Una trayectoria comprobada construida con clínicas líderes." },
+  { icon: Landmark, title: "Participación en licitaciones", desc: "Experiencia comprobada en proyectos del sector público y privado a nivel nacional." },
+];
+
+const trustBadges = [
+  { icon: PackageCheck, label: "Repuestos originales" },
+  { icon: Headphones, label: "Soporte técnico especializado" },
+  { icon: MapPin, label: "Atención a nivel nacional" },
+  { icon: Award, label: "+500 instalaciones" },
+  { icon: Landmark, label: "Licitaciones públicas y privadas" },
 ];
 
 const testimonials = [
@@ -251,6 +263,21 @@ function Home() {
         </div>
       </section>
 
+
+      {/* TRUST BADGES STRIP */}
+      <section className="border-y border-border bg-white/60 backdrop-blur">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 py-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+            {trustBadges.map((b) => (
+              <div key={b.label} className="flex items-center gap-2.5 text-sm text-foreground/75">
+                <b.icon size={18} className="text-[oklch(0.62_0.18_220)]" />
+                <span className="font-medium tracking-tight">{b.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* NOSOTROS */}
       <section id="nosotros" className="py-28 md:py-36 bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -329,6 +356,12 @@ function Home() {
                 Equipamos, instalamos y damos soporte a clínicas en todo el Perú con un estándar
                 médico de alta gama.
               </p>
+              <div className="mt-7 inline-flex items-center gap-3 px-5 py-3 rounded-full bg-white border border-border shadow-card">
+                <PackageCheck size={18} className="text-[oklch(0.62_0.18_220)]" />
+                <span className="text-sm font-medium text-foreground">
+                  Contamos con <strong className="text-primary">repuestos originales</strong> de la marca
+                </span>
+              </div>
             </div>
           </Reveal>
 
@@ -486,6 +519,62 @@ function Home() {
                 </div>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LICITACIONES */}
+      <section id="licitaciones" className="py-28 md:py-36 bg-background relative overflow-hidden">
+        <div className="absolute inset-0 grid-pattern opacity-40 pointer-events-none" />
+        <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <Reveal className="lg:col-span-5">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/5 border border-primary/15 text-primary text-[11px] tracking-[0.22em] uppercase font-medium">
+                  <Landmark size={14} /> Sector Público & Privado
+                </div>
+                <h2 className="mt-5 text-4xl md:text-5xl font-display font-bold tracking-tight">
+                  Participamos en{" "}
+                  <span className="text-gradient">licitaciones</span> y proyectos para el sector público y privado.
+                </h2>
+                <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+                  Acompañamos a hospitales, postas, universidades, fuerzas armadas y centros de salud
+                  con equipamiento dental certificado, instalaciones profesionales y soporte técnico
+                  continuo a nivel nacional.
+                </p>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-primary text-primary-foreground font-medium shadow-card hover:shadow-elegant transition-smooth hover:-translate-y-0.5"
+                >
+                  Solicitar propuesta institucional
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={150} className="lg:col-span-7">
+              <div className="grid sm:grid-cols-2 gap-5">
+                {[
+                  { icon: FileCheck2, title: "Proyectos institucionales", desc: "Experiencia comprobada en procesos de adjudicación y ejecución para entidades del Estado." },
+                  { icon: Cog, title: "Instalaciones profesionales", desc: "Equipos técnicos certificados y procesos auditados de implementación llave en mano." },
+                  { icon: Headphones, title: "Soporte técnico continuo", desc: "Mantenimiento preventivo, correctivo y disponibilidad de repuestos originales." },
+                  { icon: Truck, title: "Cobertura nacional", desc: "Logística y servicio en todas las regiones del Perú, incluyendo zonas alejadas." },
+                ].map((b) => (
+                  <div
+                    key={b.title}
+                    className="group bg-white rounded-2xl p-6 border border-border/70 hover:border-transparent hover:shadow-elegant transition-smooth hover:-translate-y-1"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-gradient-primary text-white grid place-items-center shadow-card">
+                      <b.icon size={20} />
+                    </div>
+                    <h3 className="mt-5 font-display font-semibold text-lg">{b.title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -699,13 +788,21 @@ function Home() {
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="grid md:grid-cols-4 gap-10">
             <div className="md:col-span-2">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-cyan grid place-items-center">
-                  <span className="font-display font-bold text-[oklch(0.18_0.08_260)]">P</span>
+              <div className="flex items-center gap-4">
+                <div className="bg-white rounded-2xl p-3 shadow-card">
+                  <img
+                    src={logo}
+                    alt="Inversiones Promatden SAC"
+                    className="h-12 w-auto object-contain"
+                    width={240}
+                    height={72}
+                  />
                 </div>
                 <div>
-                  <div className="text-white font-display font-bold">Inversiones Promatden SAC</div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-white/50">
+                  <div className="text-white font-display font-bold leading-tight">
+                    Inversiones Promatden SAC
+                  </div>
+                  <div className="text-xs uppercase tracking-[0.18em] text-white/50 mt-1">
                     Dental Technology · Perú
                   </div>
                 </div>

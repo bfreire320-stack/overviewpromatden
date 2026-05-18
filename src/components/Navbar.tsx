@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/constants";
+import logo from "@/assets/logo-promatden.png";
 
 const NAV = [
   { label: "Inicio", href: "#inicio" },
@@ -31,16 +32,14 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10 h-18 flex items-center justify-between py-4">
-        <a href="#inicio" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-primary grid place-items-center shadow-card">
-            <span className="text-primary-foreground font-display font-bold text-lg">P</span>
-          </div>
-          <div className="leading-tight">
-            <div className="font-display font-bold text-foreground tracking-tight">Promatden</div>
-            <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              Dental Technology
-            </div>
-          </div>
+        <a href="#inicio" className="flex items-center gap-3 group" aria-label="Inversiones Promatden SAC">
+          <img
+            src={logo}
+            alt="Inversiones Promatden SAC"
+            className="h-10 md:h-11 w-auto object-contain"
+            width={220}
+            height={64}
+          />
         </a>
 
         <nav className="hidden lg:flex items-center gap-9">
