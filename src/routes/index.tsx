@@ -11,7 +11,6 @@ import {
   ShieldCheck,
   MapPin,
   Award,
-  Sparkles,
   Phone,
   Mail,
   Instagram,
