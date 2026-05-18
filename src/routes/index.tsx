@@ -524,6 +524,62 @@ function Home() {
         </div>
       </section>
 
+      {/* LICITACIONES */}
+      <section id="licitaciones" className="py-28 md:py-36 bg-background relative overflow-hidden">
+        <div className="absolute inset-0 grid-pattern opacity-40 pointer-events-none" />
+        <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <Reveal className="lg:col-span-5">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/5 border border-primary/15 text-primary text-[11px] tracking-[0.22em] uppercase font-medium">
+                  <Landmark size={14} /> Sector Público & Privado
+                </div>
+                <h2 className="mt-5 text-4xl md:text-5xl font-display font-bold tracking-tight">
+                  Participamos en{" "}
+                  <span className="text-gradient">licitaciones</span> y proyectos para el sector público y privado.
+                </h2>
+                <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+                  Acompañamos a hospitales, postas, universidades, fuerzas armadas y centros de salud
+                  con equipamiento dental certificado, instalaciones profesionales y soporte técnico
+                  continuo a nivel nacional.
+                </p>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-primary text-primary-foreground font-medium shadow-card hover:shadow-elegant transition-smooth hover:-translate-y-0.5"
+                >
+                  Solicitar propuesta institucional
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={150} className="lg:col-span-7">
+              <div className="grid sm:grid-cols-2 gap-5">
+                {[
+                  { icon: FileCheck2, title: "Proyectos institucionales", desc: "Experiencia comprobada en procesos de adjudicación y ejecución para entidades del Estado." },
+                  { icon: Cog, title: "Instalaciones profesionales", desc: "Equipos técnicos certificados y procesos auditados de implementación llave en mano." },
+                  { icon: Headphones, title: "Soporte técnico continuo", desc: "Mantenimiento preventivo, correctivo y disponibilidad de repuestos originales." },
+                  { icon: Truck, title: "Cobertura nacional", desc: "Logística y servicio en todas las regiones del Perú, incluyendo zonas alejadas." },
+                ].map((b) => (
+                  <div
+                    key={b.title}
+                    className="group bg-white rounded-2xl p-6 border border-border/70 hover:border-transparent hover:shadow-elegant transition-smooth hover:-translate-y-1"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-gradient-primary text-white grid place-items-center shadow-card">
+                      <b.icon size={20} />
+                    </div>
+                    <h3 className="mt-5 font-display font-semibold text-lg">{b.title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* WHY US */}
       <section className="py-28 md:py-36 bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
