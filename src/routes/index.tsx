@@ -267,7 +267,7 @@ function Home() {
         className="relative min-h-[100svh] flex items-center overflow-hidden"
       >
         {/* Background image with parallax scroll */}
-        <div className="absolute inset-0 overflow-hidden">
+        <div ref={heroRef} className="absolute inset-0 overflow-hidden">
           <img
             src={heroClinic}
             alt="Clínica dental moderna con equipamiento Promatden"
