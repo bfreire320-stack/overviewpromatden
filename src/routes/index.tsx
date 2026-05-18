@@ -26,7 +26,7 @@ import logo from "@/assets/logo-promatden.png";
 import { Navbar } from "@/components/Navbar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Reveal } from "@/components/Reveal";
-import { WHATSAPP_URL, INSTAGRAM_URL, FACEBOOK_URL, buildWhatsAppUrl } from "@/lib/constants";
+import { WHATSAPP_URL, INSTAGRAM_URL, FACEBOOK_URL } from "@/lib/constants";
 
 import heroClinic from "@/assets/hero-clinic.jpg";
 import pA200 from "@/assets/product-a200.png";
@@ -798,27 +798,7 @@ function Home() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  const f = e.currentTarget as HTMLFormElement;
-                  const data = new FormData(f);
-                  const nombre = (data.get("nombre") as string)?.trim() || "";
-                  const telefono = (data.get("telefono") as string)?.trim() || "";
-                  const email = (data.get("email") as string)?.trim() || "";
-                  const interes = (data.get("interes") as string)?.trim() || "";
-                  const proyecto = (data.get("proyecto") as string)?.trim() || "";
-                  const msg = [
-                    "Hola Promatden, quisiera solicitar una cotización.",
-                    "",
-                    `*Nombre:* ${nombre}`,
-                    `*Teléfono:* ${telefono}`,
-                    email ? `*Correo:* ${email}` : null,
-                    interes ? `*Interés:* ${interes}` : null,
-                    "",
-                    "*Proyecto:*",
-                    proyecto || "(sin descripción)",
-                  ]
-                    .filter(Boolean)
-                    .join("\n");
-                  window.open(buildWhatsAppUrl(msg), "_blank");
+                  window.open(WHATSAPP_URL, "_blank");
                 }}
                 className="bg-gradient-soft rounded-3xl p-8 md:p-10 border border-border/60 shadow-card"
               >
