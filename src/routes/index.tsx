@@ -209,14 +209,14 @@ const products = [
 ];
 
 const gallery = [
-  { img: g2, span: "row-span-2" },
-  { img: g3, span: "" },
-  { img: g4, span: "" },
-  { img: g5, span: "row-span-2" },
-  { img: g1, span: "" },
-  { img: g8, span: "" },
-  { img: g7, span: "" },
-  { img: g6, span: "" },
+  { img: g2, title: "Unidad Dental A400 — Instalación completa", location: "Lima" },
+  { img: g3, title: "Centro Odontológico Premium", location: "Arequipa" },
+  { img: g4, title: "Implementación Clínica Moderna", location: "Trujillo" },
+  { img: g5, title: "Unidad Dental S500 — Alta gama", location: "Lima" },
+  { img: g1, title: "Instalación Unidad Dental A300", location: "Cusco" },
+  { img: g8, title: "Proyecto Integral de Clínica", location: "Chiclayo" },
+  { img: g7, title: "Equipamiento Odontológico Completo", location: "Piura" },
+  { img: g6, title: "Unidad Dental Colibrí — Edición especial", location: "Lima" },
 ];
 
 const reasons = [
