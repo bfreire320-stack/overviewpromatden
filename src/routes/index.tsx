@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -208,14 +209,14 @@ const products = [
 ];
 
 const gallery = [
-  { img: g2, span: "row-span-2" },
-  { img: g3, span: "" },
-  { img: g4, span: "" },
-  { img: g5, span: "row-span-2" },
-  { img: g1, span: "" },
-  { img: g8, span: "" },
-  { img: g7, span: "" },
-  { img: g6, span: "" },
+  { img: g2, title: "Unidad Dental A400 — Instalación completa", location: "Lima" },
+  { img: g3, title: "Centro Odontológico Premium", location: "Arequipa" },
+  { img: g4, title: "Implementación Clínica Moderna", location: "Trujillo" },
+  { img: g5, title: "Unidad Dental S500 — Alta gama", location: "Lima" },
+  { img: g1, title: "Instalación Unidad Dental A300", location: "Cusco" },
+  { img: g8, title: "Proyecto Integral de Clínica", location: "Chiclayo" },
+  { img: g7, title: "Equipamiento Odontológico Completo", location: "Piura" },
+  { img: g6, title: "Unidad Dental Colibrí — Edición especial", location: "Lima" },
 ];
 
 const reasons = [
@@ -242,6 +243,19 @@ const testimonials = [
 ];
 
 function Home() {
+  const heroRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!heroRef.current) return;
+      const scrollY = window.scrollY;
+      const rate = scrollY * 0.15;
+      heroRef.current.style.setProperty("--hero-parallax", `${rate}px`);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -250,39 +264,61 @@ function Home() {
       {/* HERO */}
       <section
         id="inicio"
-        className="relative min-h-[100svh] flex items-center overflow-hidden bg-gradient-hero"
+        className="relative min-h-[100svh] flex items-center overflow-hidden"
       >
-        <div className="absolute inset-0">
+        {/* Background image with parallax scroll */}
+        <div ref={heroRef} className="absolute inset-0 overflow-hidden">
           <img
             src={heroClinic}
             alt="Clínica dental moderna con equipamiento Promatden"
-            className="w-full h-full object-cover opacity-35"
+            className="w-full h-[120%] object-cover object-center opacity-70 scale-105"
+            style={{ transform: "translateY(var(--hero-parallax, 0px))" }}
             width={1920}
             height={1280}
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-[oklch(0.16_0.12_260)]/85 via-[oklch(0.22_0.16_262)]/70 to-transparent" />
-          <div className="absolute inset-0 grid-pattern opacity-30" />
+          {/* Cinematic layered gradient overlay */}
+          {/* Bottom-to-top fade for immersion */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.12_0.08_260)]/80 via-transparent to-[oklch(0.12_0.08_260)]/30" />
+          {/* Left side text-safe darkening */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.12_0.08_260)]/75 via-[oklch(0.12_0.08_260)]/35 to-transparent" />
+          {/* Soft vignette */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: "radial-gradient(ellipse at 65% 45%, transparent 0%, transparent 35%, rgba(2, 8, 30, 0.55) 100%)",
+            }}
+          />
+          {/* Subtle blur transition at bottom */}
+          <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background to-transparent" />
+          {/* Grid pattern for texture — very subtle */}
+          <div className="absolute inset-0 grid-pattern opacity-[0.08]" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-6 lg:px-10 pt-32 pb-20 w-full">
           <div className="max-w-3xl">
             <Reveal>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur border border-white/20 text-white/90 text-xs tracking-widest uppercase">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white/90 text-xs tracking-widest uppercase">
                 <span className="w-1.5 h-1.5 rounded-full bg-[oklch(0.82_0.15_207)]" />
                 Distribuidor oficial JOINCHAMP — Perú
               </div>
             </Reveal>
             <Reveal delay={120}>
-              <h1 className="mt-7 font-display font-bold text-white text-5xl md:text-7xl leading-[1.02] tracking-tight">
+              <h1
+                className="mt-7 font-display font-bold text-white text-5xl md:text-7xl leading-[1.02] tracking-tight"
+                style={{ textShadow: "0 4px 30px rgba(2, 8, 30, 0.45)" }}
+              >
                 Equipamiento Dental{" "}
                 <span className="bg-gradient-to-r from-white to-[oklch(0.82_0.15_207)] bg-clip-text text-transparent">
-                  Profesional
+                  para Clínicas
                 </span>{" "}
-                para Clínicas Modernas
+                Modernas
               </h1>
             </Reveal>
             <Reveal delay={240}>
-              <p className="mt-7 text-lg md:text-xl text-white/75 max-w-2xl leading-relaxed">
+              <p
+                className="mt-7 text-lg md:text-xl text-white/80 max-w-2xl leading-relaxed"
+                style={{ textShadow: "0 2px 16px rgba(2, 8, 30, 0.4)" }}
+              >
                 Especialistas en unidades dentales, instalación, mantenimiento y equipamiento
                 odontológico en todo el Perú.
               </p>
@@ -302,7 +338,7 @@ function Home() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/30 text-white backdrop-blur bg-white/5 hover:bg-white/10 transition-smooth"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/30 text-white backdrop-blur-md bg-white/5 hover:bg-white/10 transition-smooth"
                 >
                   Hablar por WhatsApp
                 </a>
@@ -317,10 +353,13 @@ function Home() {
                   { k: "24", v: "Regiones atendidas" },
                 ].map((s) => (
                   <div key={s.k}>
-                    <div className="text-3xl md:text-4xl font-display font-bold text-white">
+                    <div
+                      className="text-3xl md:text-4xl font-display font-bold text-white"
+                      style={{ textShadow: "0 2px 16px rgba(2, 8, 30, 0.4)" }}
+                    >
                       {s.k}
                     </div>
-                    <div className="text-xs uppercase tracking-widest text-white/60 mt-1">
+                    <div className="text-xs uppercase tracking-widest text-white/70 mt-1">
                       {s.v}
                     </div>
                   </div>
@@ -537,49 +576,7 @@ function Home() {
         </div>
       </section>
 
-      {/* GALERIA */}
-      <section id="galeria" className="py-28 md:py-36 bg-gradient-soft">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div className="max-w-2xl">
-                <div className="text-xs tracking-[0.22em] uppercase text-primary font-medium">
-                  Galería
-                </div>
-                <h2 className="mt-4 text-4xl md:text-5xl font-display font-bold tracking-tight">
-                  Clínicas e instalaciones reales
-                </h2>
-                <p className="mt-5 text-lg text-muted-foreground">
-                  Conoce algunos de nuestros proyectos, instalaciones y equipamientos
-                  realizados en diferentes clínicas del Perú.
-                </p>
-              </div>
-              <div className="flex gap-3">
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-border hover:shadow-card transition-smooth"
-                >
-                  <Instagram size={18} /> Instagram
-                </a>
-                <a
-                  href={FACEBOOK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-border hover:shadow-card transition-smooth"
-                >
-                  <Facebook size={18} /> Facebook
-                </a>
-              </div>
-            </div>
-          </Reveal>
-
-          <div className="mt-14">
-            <MarqueeGallery images={gallery} />
-          </div>
-        </div>
-      </section>
+      <MarqueeGallery images={gallery} />
 
       {/* LICITACIONES */}
       <section id="licitaciones" className="py-28 md:py-36 bg-background relative overflow-hidden">
