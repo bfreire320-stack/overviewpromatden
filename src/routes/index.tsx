@@ -264,7 +264,6 @@ function Home() {
         </div>
       </section>
 
-      </section>
 
       {/* TRUST BADGES STRIP */}
       <section className="border-y border-border bg-white/60 backdrop-blur">
