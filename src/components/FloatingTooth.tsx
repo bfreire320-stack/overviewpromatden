@@ -2,75 +2,98 @@ import { useEffect, useRef } from "react";
 import toothImg from "@/assets/tooth-3d.png";
 
 /**
- * FloatingTooth — premium 3D glass tooth that rotates with scroll
- * and drifts with mouse/idle motion. Apple-style, non-interactive.
+ * FloatingTooth — premium cinematic 3D tooth element.
+ * Rotates with scroll, floats idly, drifts with mouse.
+ * Apple-style medical technology aesthetic.
  */
 export function FloatingTooth() {
-  const ref = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
+  const trailRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
+    const wrapper = wrapperRef.current;
     const inner = innerRef.current;
-    if (!el || !inner) return;
+    const trail = trailRef.current;
+    if (!wrapper || !inner || !trail) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(pointer: fine)").matches;
 
     let scrollY = window.scrollY;
     let targetScroll = scrollY;
-    let mx = 0, my = 0;
-    let tmx = 0, tmy = 0;
-    let opacity = 0.7;
-    let targetOpacity = 0.7;
+    let mx = 0,
+      my = 0;
+    let tmx = 0,
+      tmy = 0;
+    let opacity = 0.55;
+    let targetOpacity = 0.55;
     let raf = 0;
     const start = performance.now();
 
-    const onScroll = () => { targetScroll = window.scrollY; };
+    const onScroll = () => {
+      targetScroll = window.scrollY;
+    };
+
     const onMouse = (e: MouseEvent) => {
       const cx = window.innerWidth / 2;
       const cy = window.innerHeight / 2;
-      tmx = ((e.clientX - cx) / cx) * 10;
-      tmy = ((e.clientY - cy) / cy) * 10;
+      tmx = ((e.clientX - cx) / cx) * 12;
+      tmy = ((e.clientY - cy) / cy) * 12;
     };
 
+    // Fade out near contact form and footer
     const fadeTargets = document.querySelectorAll<HTMLElement>(
       "#contacto, footer, [data-tooth-hide]"
     );
     const io = new IntersectionObserver(
       (entries) => {
         const anyVisible = entries.some((e) => e.isIntersecting);
-        targetOpacity = anyVisible ? 0 : 0.7;
+        targetOpacity = anyVisible ? 0.15 : 0.55;
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 }
     );
     fadeTargets.forEach((t) => io.observe(t));
 
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
     const tick = (now: number) => {
-      scrollY = lerp(scrollY, targetScroll, 0.08);
-      mx = lerp(mx, tmx, 0.06);
-      my = lerp(my, tmy, 0.06);
-      opacity = lerp(opacity, targetOpacity, 0.06);
+      const elapsed = (now - start) / 1000;
 
-      const t = (now - start) / 1000;
-      const floatY = Math.sin(t * 0.9) * 10;
-      const parallax = scrollY * 0.05;
-      // Scroll-driven 360° rotation: ~one full turn per 1400px
-      const scrollRot = (scrollY / 1400) * 360;
-      // Subtle idle drift on rotation
-      const idleRot = Math.sin(t * 0.4) * 6;
+      scrollY = lerp(scrollY, targetScroll, 0.07);
+      mx = lerp(mx, tmx, 0.05);
+      my = lerp(my, tmy, 0.05);
+      opacity = lerp(opacity, targetOpacity, 0.05);
 
-      el.style.transform = `translate3d(${mx}px, ${floatY - parallax + my}px, 0)`;
-      el.style.opacity = String(opacity);
-      inner.style.transform = `rotate(${scrollRot + idleRot}deg)`;
+      // Idle float
+      const floatY = Math.sin(elapsed * 0.7) * 12;
+      const floatX = Math.cos(elapsed * 0.5) * 4;
+
+      // Scroll parallax: moves opposite to scroll for depth
+      const parallaxY = scrollY * 0.04;
+
+      // Scroll-driven 360° rotation — smoother, cinematic
+      const scrollRot = (scrollY / 1200) * 360;
+      const idleRot = Math.sin(elapsed * 0.35) * 5;
+      const totalRot = scrollRot + idleRot;
+
+      // Trail lags slightly behind for motion blur feel
+      const trailRot = totalRot - 8;
+      const trailOpacity = Math.max(0, opacity * 0.25 - Math.abs(scrollRot % 360) / 2000);
+
+      wrapper.style.transform = `translate3d(${floatX + mx}px, ${floatY - parallaxY + my}px, 0)`;
+      wrapper.style.opacity = String(opacity);
+
+      inner.style.transform = `rotate(${totalRot}deg)`;
+
+      trail.style.transform = `rotate(${trailRot}deg) scale(0.92)`;
+      trail.style.opacity = String(trailOpacity);
 
       raf = requestAnimationFrame(tick);
     };
 
     if (reduced) {
-      el.style.opacity = "0.45";
+      wrapper.style.opacity = "0.35";
     } else {
       window.addEventListener("scroll", onScroll, { passive: true });
       if (fine) window.addEventListener("mousemove", onMouse, { passive: true });
@@ -87,20 +110,37 @@ export function FloatingTooth() {
 
   return (
     <div
-      ref={ref}
+      ref={wrapperRef}
       aria-hidden="true"
-      className="pointer-events-none fixed right-2 top-1/2 z-40 hidden -translate-y-1/2 will-change-[transform,opacity] sm:block md:right-6"
-      style={{ opacity: 0.7 }}
+      className="pointer-events-none fixed bottom-8 right-4 z-40 will-change-[transform,opacity] md:bottom-10 md:right-8 lg:bottom-14 lg:right-10"
+      style={{ opacity: 0.55 }}
     >
-      <div className="relative">
-        {/* Soft cyan glow */}
+      {/* Glassmorphism backdrop container */}
+      <div className="relative flex items-center justify-center">
+        {/* Ambient glow */}
         <div
-          className="absolute inset-0 -z-10 rounded-full blur-3xl"
+          className="absolute -inset-8 -z-20 rounded-full blur-[60px] md:blur-[80px]"
           style={{
             background:
-              "radial-gradient(circle, color-mix(in oklab, var(--cyan) 60%, transparent) 0%, transparent 70%)",
+              "radial-gradient(circle, color-mix(in oklab, var(--cyan) 35%, transparent) 0%, transparent 65%)",
           }}
         />
+
+        {/* Blur trail — lags behind for motion feel */}
+        <div
+          ref={trailRef}
+          className="absolute inset-0 -z-10 will-change-transform"
+          style={{ transformOrigin: "50% 50%" }}
+        >
+          <img
+            src={toothImg}
+            alt=""
+            draggable={false}
+            className="h-[70px] w-[70px] select-none opacity-40 blur-[3px] md:h-[100px] md:w-[100px] lg:h-[130px] lg:w-[130px]"
+          />
+        </div>
+
+        {/* Main tooth */}
         <div
           ref={innerRef}
           className="will-change-transform"
@@ -110,10 +150,10 @@ export function FloatingTooth() {
             src={toothImg}
             alt=""
             draggable={false}
-            className="h-[120px] w-[120px] select-none md:h-[170px] md:w-[170px]"
+            className="h-[70px] w-[70px] select-none md:h-[100px] md:w-[100px] lg:h-[130px] lg:w-[130px]"
             style={{
               filter:
-                "drop-shadow(0 24px 36px rgba(34,140,210,0.28)) drop-shadow(0 4px 12px rgba(255,255,255,0.4))",
+                "drop-shadow(0 20px 32px rgba(34,140,210,0.22)) drop-shadow(0 4px 10px rgba(255,255,255,0.35))",
             }}
           />
         </div>
