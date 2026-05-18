@@ -789,13 +789,21 @@ function Home() {
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="grid md:grid-cols-4 gap-10">
             <div className="md:col-span-2">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-cyan grid place-items-center">
-                  <span className="font-display font-bold text-[oklch(0.18_0.08_260)]">P</span>
+              <div className="flex items-center gap-4">
+                <div className="bg-white rounded-2xl p-3 shadow-card">
+                  <img
+                    src={logo}
+                    alt="Inversiones Promatden SAC"
+                    className="h-12 w-auto object-contain"
+                    width={240}
+                    height={72}
+                  />
                 </div>
                 <div>
-                  <div className="text-white font-display font-bold">Inversiones Promatden SAC</div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-white/50">
+                  <div className="text-white font-display font-bold leading-tight">
+                    Inversiones Promatden SAC
+                  </div>
+                  <div className="text-xs uppercase tracking-[0.18em] text-white/50 mt-1">
                     Dental Technology · Perú
                   </div>
                 </div>
