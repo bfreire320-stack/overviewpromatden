@@ -264,6 +264,22 @@ function Home() {
         </div>
       </section>
 
+      </section>
+
+      {/* TRUST BADGES STRIP */}
+      <section className="border-y border-border bg-white/60 backdrop-blur">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 py-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+            {trustBadges.map((b) => (
+              <div key={b.label} className="flex items-center gap-2.5 text-sm text-foreground/75">
+                <b.icon size={18} className="text-[oklch(0.62_0.18_220)]" />
+                <span className="font-medium tracking-tight">{b.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* NOSOTROS */}
       <section id="nosotros" className="py-28 md:py-36 bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
