@@ -405,6 +405,16 @@ function Home() {
                     <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">
                       {p.desc}
                     </p>
+                    <div className="mt-5 flex items-baseline gap-2">
+                      <span className="text-2xl font-display font-bold text-gradient">
+                        {p.price}
+                      </span>
+                      {p.price !== "Consultar" && (
+                        <span className="text-xs uppercase tracking-widest text-muted-foreground">
+                          Soles
+                        </span>
+                      )}
+                    </div>
                     <a
                       href={WHATSAPP_URL}
                       target="_blank"
