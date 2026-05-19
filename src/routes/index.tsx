@@ -22,6 +22,7 @@ import {
   FileCheck2,
   Truck,
   PackageCheck,
+  BookOpen,
 } from "lucide-react";
 import logo from "@/assets/logo-promatden.png";
 import { Navbar } from "@/components/Navbar";
