@@ -866,3 +866,154 @@ function Home() {
     </div>
   );
 }
+
+function ContactForm() {
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState<string>("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "sending") return;
+    const fd = new FormData(e.currentTarget);
+    const payload = {
+      nombre: String(fd.get("nombre") || "").trim(),
+      telefono: String(fd.get("telefono") || "").trim(),
+      email: String(fd.get("email") || "").trim(),
+      interes: String(fd.get("interes") || "").trim(),
+      proyecto: String(fd.get("proyecto") || "").trim(),
+      website: String(fd.get("website") || ""),
+    };
+    if (!payload.nombre || !payload.telefono || !payload.email || !payload.proyecto) {
+      setErrorMsg("Completa los campos requeridos.");
+      setStatus("error");
+      return;
+    }
+    setStatus("sending");
+    setErrorMsg("");
+    try {
+      const res = await fetch("/api/public/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data?.error || "No se pudo enviar el formulario.");
+      }
+      setStatus("success");
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Error inesperado.");
+      setStatus("error");
+    }
+  };
+
+  if (status === "success") {
+    return (
+      <div
+        className="bg-gradient-soft rounded-3xl p-10 md:p-12 border border-border/60 shadow-card text-center animate-in fade-in zoom-in-95 duration-700"
+        role="status"
+        aria-live="polite"
+      >
+        <div className="mx-auto w-16 h-16 rounded-full bg-primary/10 grid place-items-center mb-6">
+          <CheckCircle2 className="text-primary" size={32} />
+        </div>
+        <h3 className="text-2xl font-display font-semibold tracking-tight">
+          Enviado correctamente
+        </h3>
+        <p className="mt-3 text-muted-foreground leading-relaxed max-w-md mx-auto">
+          Nos pondremos en contacto contigo pronto. Estamos emocionados de trabajar contigo.
+        </p>
+      </div>
+    );
+  }
+
+  const sending = status === "sending";
+  return (
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="bg-gradient-soft rounded-3xl p-8 md:p-10 border border-border/60 shadow-card"
+    >
+      <h3 className="text-2xl font-display font-semibold">Solicita tu cotización</h3>
+      <p className="mt-2 text-muted-foreground text-sm">
+        Completa el formulario y nuestro equipo te contactará a la brevedad.
+      </p>
+      <div className="mt-7 grid gap-4">
+        <div className="grid sm:grid-cols-2 gap-4">
+          <input
+            name="nombre"
+            required
+            maxLength={100}
+            placeholder="Nombre completo"
+            disabled={sending}
+            className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-60"
+          />
+          <input
+            name="telefono"
+            required
+            maxLength={30}
+            placeholder="Teléfono"
+            disabled={sending}
+            className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-60"
+          />
+        </div>
+        <input
+          name="email"
+          type="email"
+          required
+          maxLength={150}
+          placeholder="Correo electrónico"
+          disabled={sending}
+          className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-60"
+        />
+        <input
+          name="interes"
+          maxLength={150}
+          placeholder="Producto o servicio de interés"
+          disabled={sending}
+          className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-60"
+        />
+        <textarea
+          name="proyecto"
+          required
+          rows={4}
+          maxLength={1000}
+          placeholder="Cuéntanos sobre tu proyecto"
+          disabled={sending}
+          className="px-5 py-3.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none disabled:opacity-60"
+        />
+        {/* Honeypot field (hidden from users) */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          className="hidden"
+          aria-hidden="true"
+        />
+        {status === "error" && errorMsg && (
+          <p className="text-sm text-destructive text-center">{errorMsg}</p>
+        )}
+        <button
+          type="submit"
+          disabled={sending}
+          className="mt-2 inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-primary text-primary-foreground font-medium shadow-card hover:shadow-elegant transition-smooth disabled:opacity-70 disabled:cursor-not-allowed"
+        >
+          {sending ? (
+            <>
+              <span className="h-4 w-4 rounded-full border-2 border-primary-foreground/40 border-t-primary-foreground animate-spin" />
+              Enviando…
+            </>
+          ) : (
+            <>
+              Enviar <ArrowRight size={16} />
+            </>
+          )}
+        </button>
+        <p className="text-xs text-muted-foreground text-center flex items-center justify-center gap-1.5">
+          <Mail size={12} /> Respuesta promedio: menos de 1 hora
+        </p>
+      </div>
+    </form>
+  );
+}
