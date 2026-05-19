@@ -873,6 +873,7 @@ function Home() {
                 <li><a href="#productos" className="hover:text-white transition-smooth">Productos</a></li>
                 <li><a href="#galeria" className="hover:text-white transition-smooth">Galería</a></li>
                 <li><a href="#contacto" className="hover:text-white transition-smooth">Contacto</a></li>
+                <li><a href="#reclamaciones" className="hover:text-white transition-smooth">Libro de Reclamaciones</a></li>
               </ul>
             </div>
 
