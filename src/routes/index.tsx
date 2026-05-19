@@ -1048,3 +1048,158 @@ function ContactForm() {
     </form>
   );
 }
+
+function ReclamoForm() {
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState<string>("");
+  const [tipo, setTipo] = useState<"Reclamo" | "Queja">("Reclamo");
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "sending") return;
+    const fd = new FormData(e.currentTarget);
+    const payload = {
+      nombre: String(fd.get("nombre") || "").trim(),
+      dni: String(fd.get("dni") || "").trim(),
+      email: String(fd.get("email") || "").trim(),
+      telefono: String(fd.get("telefono") || "").trim(),
+      tipo,
+      producto: String(fd.get("producto") || "").trim(),
+      detalle: String(fd.get("detalle") || "").trim(),
+      website: String(fd.get("website") || ""),
+    };
+    if (
+      !payload.nombre ||
+      !payload.dni ||
+      !payload.email ||
+      !payload.telefono ||
+      !payload.producto ||
+      !payload.detalle
+    ) {
+      setErrorMsg("Completa todos los campos requeridos.");
+      setStatus("error");
+      return;
+    }
+    setStatus("sending");
+    setErrorMsg("");
+    try {
+      const res = await fetch("/api/public/reclamo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data?.error || "No se pudo enviar el reclamo.");
+      }
+      setStatus("success");
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Error inesperado.");
+      setStatus("error");
+    }
+  };
+
+  if (status === "success") {
+    return (
+      <div
+        className="relative rounded-3xl p-10 md:p-12 border border-white/60 bg-white/70 backdrop-blur-xl shadow-elegant text-center animate-in fade-in zoom-in-95 duration-700"
+        role="status"
+        aria-live="polite"
+      >
+        <div className="mx-auto w-16 h-16 rounded-full bg-primary/10 grid place-items-center mb-6">
+          <CheckCircle2 className="text-primary" size={32} />
+        </div>
+        <h3 className="text-2xl font-display font-semibold tracking-tight">
+          Solicitud enviada
+        </h3>
+        <p className="mt-3 text-muted-foreground leading-relaxed max-w-md mx-auto">
+          Tu solicitud fue enviada correctamente. Nuestro equipo revisará tu caso y se pondrá en contacto contigo a la brevedad.
+        </p>
+      </div>
+    );
+  }
+
+  const sending = status === "sending";
+  const inputCls =
+    "px-5 py-3.5 rounded-xl border border-white/70 bg-white/80 backdrop-blur focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40 transition-smooth disabled:opacity-60";
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="relative rounded-3xl p-8 md:p-10 border border-white/60 bg-white/60 backdrop-blur-xl shadow-elegant"
+    >
+      <div className="grid gap-4">
+        <div className="grid sm:grid-cols-2 gap-4">
+          <input name="nombre" required maxLength={100} placeholder="Nombre completo" disabled={sending} className={inputCls} />
+          <input name="dni" required maxLength={20} placeholder="DNI / Documento" disabled={sending} className={inputCls} />
+        </div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <input name="email" type="email" required maxLength={150} placeholder="Correo electrónico" disabled={sending} className={inputCls} />
+          <input name="telefono" required maxLength={30} placeholder="Teléfono" disabled={sending} className={inputCls} />
+        </div>
+
+        <div>
+          <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-2 ml-1">Tipo de solicitud</div>
+          <div className="inline-flex p-1 rounded-full border border-white/70 bg-white/70 backdrop-blur">
+            {(["Reclamo", "Queja"] as const).map((opt) => (
+              <button
+                key={opt}
+                type="button"
+                onClick={() => setTipo(opt)}
+                disabled={sending}
+                className={`px-5 py-2 rounded-full text-sm font-medium transition-smooth ${
+                  tipo === opt
+                    ? "bg-primary text-primary-foreground shadow-card"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {opt}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <input name="producto" required maxLength={200} placeholder="Producto o servicio relacionado" disabled={sending} className={inputCls} />
+        <textarea
+          name="detalle"
+          required
+          rows={5}
+          maxLength={3000}
+          placeholder="Detalle del reclamo o queja"
+          disabled={sending}
+          className={`${inputCls} resize-none`}
+        />
+
+        {/* Honeypot */}
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+
+        {status === "error" && errorMsg && (
+          <p className="text-sm text-destructive text-center">{errorMsg}</p>
+        )}
+
+        <button
+          type="submit"
+          disabled={sending}
+          className="mt-2 inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-primary text-primary-foreground font-medium shadow-card hover:shadow-elegant transition-smooth disabled:opacity-70 disabled:cursor-not-allowed"
+        >
+          {sending ? (
+            <>
+              <span className="h-4 w-4 rounded-full border-2 border-primary-foreground/40 border-t-primary-foreground animate-spin" />
+              Enviando…
+            </>
+          ) : (
+            <>
+              Enviar Reclamo <ArrowRight size={16} />
+            </>
+          )}
+        </button>
+
+        <p className="text-xs text-muted-foreground text-center mt-1">
+          Conforme al Código de Protección y Defensa del Consumidor.
+        </p>
+      </div>
+    </form>
+  );
+}
+
