@@ -791,6 +791,36 @@ function Home() {
         </div>
       </section>
 
+      {/* LIBRO DE RECLAMACIONES */}
+      <section id="reclamaciones" className="relative py-28 md:py-32 overflow-hidden bg-[oklch(0.97_0.01_240)]">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-32 -left-32 w-[420px] h-[420px] rounded-full bg-gradient-cyan opacity-20 blur-3xl" />
+          <div className="absolute -bottom-32 -right-32 w-[420px] h-[420px] rounded-full bg-gradient-cyan opacity-15 blur-3xl" />
+        </div>
+        <div className="relative mx-auto max-w-3xl px-6 lg:px-10">
+          <Reveal>
+            <div className="text-center">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 backdrop-blur-md border border-white/60 text-primary text-xs tracking-[0.22em] uppercase font-medium shadow-card">
+                <BookOpen size={14} />
+                Atención al Consumidor
+              </div>
+              <h2 className="mt-6 text-4xl md:text-5xl font-display font-bold tracking-tight">
+                Libro de Reclamaciones
+              </h2>
+              <p className="mt-5 text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
+                Si deseas registrar una queja o reclamo, completa el siguiente formulario y nos pondremos en contacto contigo.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={150}>
+            <div className="mt-12">
+              <ReclamoForm />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* FOOTER */}
       <footer className="bg-[oklch(0.13_0.04_260)] text-white/80 pt-20 pb-10">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
