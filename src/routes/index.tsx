@@ -580,6 +580,8 @@ function Home() {
 
       <MarqueeGallery images={gallery} />
 
+      <VideoShowcase />
+
       {/* LICITACIONES */}
       <section id="licitaciones" className="py-28 md:py-36 bg-background relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-40 pointer-events-none" />
