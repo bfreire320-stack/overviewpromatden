@@ -192,24 +192,8 @@ export function MarqueeGallery({ images }: { images: GalleryItem[] }) {
                 className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.08]"
               />
 
-              {/* Permanent subtle gradient at bottom */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-
-              {/* Hover overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" />
-
-              {/* Content — always visible title at bottom */}
-              <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                <div className="transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 translate-y-2">
-                  <p className="text-white/70 text-xs uppercase tracking-[0.18em] font-medium mb-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                    {item.location}
-                  </p>
-                  <h3 className="text-white text-lg md:text-xl font-display font-semibold leading-snug drop-shadow-lg">
-                    {item.title}
-                  </h3>
-                </div>
-              </div>
             </motion.div>
+
           ))}
         </motion.div>
       </div>
