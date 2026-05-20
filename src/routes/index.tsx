@@ -350,8 +350,8 @@ function Home() {
               <div className="mt-16 grid grid-cols-3 gap-6 max-w-xl">
                 {[
                   { k: "+500", v: "Unidades instaladas" },
-                  { k: "+20", v: "Años de experiencia" },
-                  { k: "24", v: "Regiones atendidas" },
+                  { k: "+13", v: "Años de experiencia" },
+                  { k: "8", v: "Regiones atendidas" },
                 ].map((s) => (
                   <div key={s.k}>
                     <div
