@@ -10,34 +10,25 @@ export function VideoShowcase() {
     <section id="showcase" className="py-28 md:py-36 bg-background overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header */}
-        <div className="max-w-2xl mb-14 md:mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/5 border border-primary/15 text-primary text-[11px] tracking-[0.22em] uppercase font-medium"
-          >
-            Showcase
-          </motion.div>
+        <div className="max-w-3xl mx-auto text-center mb-14 md:mb-20">
           <motion.h2
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05]"
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05]"
           >
-            Tecnología dental{" "}
-            <span className="text-gradient">en movimiento</span>
+            La nueva generación en{" "}
+            <span className="text-gradient">equipamiento dental</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 text-lg text-muted-foreground leading-relaxed"
+            transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-5 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto"
           >
-            Conoce algunos de nuestros equipos odontológicos premium en funcionamiento.
+            Equipos modernos creados para clínicas que buscan tecnología, diseño y eficiencia.
           </motion.p>
         </div>
 
