@@ -30,6 +30,7 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Reveal } from "@/components/Reveal";
 import { WHATSAPP_URL, INSTAGRAM_URL, FACEBOOK_URL } from "@/lib/constants";
 import { MarqueeGallery } from "@/components/MarqueeGallery";
+import { VideoShowcase } from "@/components/VideoShowcase";
 
 import heroClinic from "@/assets/hero-clinic.jpg";
 import pA200 from "@/assets/product-a200.png";
@@ -578,6 +579,8 @@ function Home() {
       </section>
 
       <MarqueeGallery images={gallery} />
+
+      <VideoShowcase />
 
       {/* LICITACIONES */}
       <section id="licitaciones" className="py-28 md:py-36 bg-background relative overflow-hidden">
