@@ -49,7 +49,7 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
           animate={{ opacity: 1, scale: 1, x: 0 }}
           exit={{ opacity: 0, scale: 0.99, x: direction * -24 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-700"
+          className="absolute inset-0 w-full h-full object-contain p-1 sm:p-2 group-hover:scale-105 transition-transform duration-700"
         />
       </AnimatePresence>
 

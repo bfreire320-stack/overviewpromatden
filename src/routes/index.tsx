@@ -537,13 +537,13 @@ function Home() {
             {products.map((p, i) => (
               <Reveal key={p.name} delay={(i % 3) * 80}>
                 <div className="group rounded-3xl overflow-hidden bg-white border border-border/60 hover:shadow-elegant transition-smooth hover:-translate-y-1 h-full flex flex-col">
-                  <div className="relative aspect-[4/3] bg-gradient-soft overflow-hidden">
+                  <div className="relative aspect-[4/3] bg-white overflow-hidden">
                     <ProductGallery images={(p as any).images ?? [p.img]} alt={p.name} />
                     <img
                       src={logo}
                       alt=""
                       aria-hidden
-                      className="pointer-events-none absolute bottom-3 right-3 h-7 md:h-8 w-auto opacity-25 mix-blend-multiply select-none z-10"
+                      className="pointer-events-none absolute bottom-3 right-3 h-7 md:h-8 w-auto opacity-20 mix-blend-multiply select-none z-10"
                     />
                   </div>
                   <div className="p-7 flex-1 flex flex-col">
