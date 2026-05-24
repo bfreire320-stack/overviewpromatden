@@ -42,6 +42,13 @@ import pAutoclave from "@/assets/product-autoclave.png";
 import pCompressor from "@/assets/product-compressor.png";
 import pRvg from "@/assets/product-rvg.png";
 import pXray from "@/assets/product-xray.png";
+import a200d1 from "@/assets/a200-detail-1.png";
+import a200d2 from "@/assets/a200-detail-2.png";
+import a200d3 from "@/assets/a200-detail-3.png";
+import a200d4 from "@/assets/a200-detail-4.png";
+import a200d5 from "@/assets/a200-detail-5.png";
+import a200d6 from "@/assets/a200-detail-6.png";
+import { ProductGallery } from "@/components/ProductGallery";
 import g1 from "@/assets/gallery-1.jpg";
 import g2 from "@/assets/gallery-2.jpg";
 import g3 from "@/assets/gallery-3.jpg";
@@ -84,6 +91,7 @@ const services = [
 const products = [
   {
     img: pA200,
+    images: [pA200, a200d1, a200d2, a200d3, a200d4, a200d5, a200d6],
     name: "Unidad Dental A200",
     tag: "Línea esencial",
     desc: "Unidad dental moderna diseñada para clínicas odontológicas que buscan funcionalidad, comodidad y eficiencia operativa. Reflector LED dual de 8 focos, escupidera giratoria, pedal multifuncional y sistema ergonómico premium.",
@@ -530,19 +538,12 @@ function Home() {
               <Reveal key={p.name} delay={(i % 3) * 80}>
                 <div className="group rounded-3xl overflow-hidden bg-white border border-border/60 hover:shadow-elegant transition-smooth hover:-translate-y-1 h-full flex flex-col">
                   <div className="relative aspect-[4/3] bg-gradient-soft overflow-hidden">
-                    <img
-                      src={p.img}
-                      alt={p.name}
-                      className="w-full h-full object-contain p-4 group-hover:scale-105 transition-smooth duration-700"
-                      loading="lazy"
-                      width={1024}
-                      height={1024}
-                    />
+                    <ProductGallery images={(p as any).images ?? [p.img]} alt={p.name} />
                     <img
                       src={logo}
                       alt=""
                       aria-hidden
-                      className="pointer-events-none absolute bottom-3 right-3 h-7 md:h-8 w-auto opacity-25 mix-blend-multiply select-none"
+                      className="pointer-events-none absolute bottom-3 right-3 h-7 md:h-8 w-auto opacity-25 mix-blend-multiply select-none z-10"
                     />
                   </div>
                   <div className="p-7 flex-1 flex flex-col">
