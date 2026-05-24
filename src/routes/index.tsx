@@ -55,6 +55,13 @@ import a300d4 from "@/assets/a300-detail-4.png";
 import a300d5 from "@/assets/a300-detail-5.png";
 import a300d6 from "@/assets/a300-detail-6.png";
 import a300d7 from "@/assets/a300-detail-7.png";
+import a400d1 from "@/assets/a400-detail-1.png";
+import a400d2 from "@/assets/a400-detail-2.png";
+import a400d3 from "@/assets/a400-detail-3.png";
+import a400d4 from "@/assets/a400-detail-4.png";
+import a400d5 from "@/assets/a400-detail-5.png";
+import a400d6 from "@/assets/a400-detail-6.png";
+import a400d7 from "@/assets/a400-detail-7.png";
 import { ProductGallery } from "@/components/ProductGallery";
 import g1 from "@/assets/gallery-1.jpg";
 import g2 from "@/assets/gallery-2.jpg";
@@ -128,6 +135,7 @@ const products = [
   },
   {
     img: pA400,
+    images: [pA400, a400d1, a400d2, a400d3, a400d4, a400d5, a400d6, a400d7],
     name: "Unidad Dental A400",
     tag: "Línea premium",
     desc: "Unidad dental premium con control táctil en plexiglass, sistema de desinfección automática y múltiples funciones inteligentes. Tecnología, comodidad y estética moderna en un solo equipo.",
