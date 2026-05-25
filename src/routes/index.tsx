@@ -432,9 +432,9 @@ function Home() {
                     height={1280}
                   />
                 </div>
-                <div className="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-elegant p-6 max-w-[220px]">
+                <div className="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-elegant p-6 max-w-[260px]">
                   <div className="text-4xl font-display font-bold text-gradient">+500</div>
-                  <div className="text-sm text-muted-foreground mt-1">
+                  <div className="text-base md:text-lg font-display font-semibold text-primary mt-2 leading-snug">
                     Unidades dentales instaladas en los últimos 3 años
                   </div>
                 </div>
