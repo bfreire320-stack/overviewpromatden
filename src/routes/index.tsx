@@ -36,7 +36,7 @@ import heroClinic from "@/assets/hero-clinic.jpg";
 import pA200 from "@/assets/product-a200.png";
 import pA300 from "@/assets/product-a300.png";
 import pA400 from "@/assets/product-a400.png";
-import pColibri from "@/assets/product-colibri.png";
+
 import pS500 from "@/assets/product-s500.png";
 import pAutoclave from "@/assets/product-autoclave.png";
 import pCompressor from "@/assets/product-compressor.png";
@@ -77,7 +77,7 @@ import g2 from "@/assets/gallery-2.jpg";
 import g3 from "@/assets/gallery-3.jpg";
 import g4 from "@/assets/gallery-4.jpg";
 import g5 from "@/assets/gallery-5.jpg";
-import g6 from "@/assets/gallery-6.jpg";
+
 import g7 from "@/assets/gallery-7.jpg";
 import g8 from "@/assets/gallery-8.jpg";
 
@@ -155,20 +155,6 @@ const products = [
       "Cargador inalámbrico",
       "Pantalla digital",
       "Escupidera giratoria desmontable",
-    ],
-  },
-  {
-    img: pColibri,
-    name: "Unidad Dental A400 Colibrí",
-    tag: "Edición especial",
-    desc: "Modelo multifuncional de alta gama con control táctil, cargador inalámbrico, motores silenciosos y componentes premium enfocados en comodidad, higiene y rendimiento.",
-    highlights: [
-      "Diseño premium multifuncional",
-      "Control touch",
-      "Reflector LED inteligente",
-      "Sistema de desinfección",
-      "Visor de rayos X integrado",
-      "Garantía de 18 meses en repuestos",
     ],
   },
   {
@@ -252,7 +238,7 @@ const gallery = [
   { img: g1, title: "Instalación Unidad Dental A300", location: "Cusco" },
   { img: g8, title: "Proyecto Integral de Clínica", location: "Chiclayo" },
   { img: g7, title: "Equipamiento Odontológico Completo", location: "Piura" },
-  { img: g6, title: "Unidad Dental Colibrí — Edición especial", location: "Lima" },
+  
 ];
 
 const reasons = [
