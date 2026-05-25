@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 
 const videos = [
-  { src: "/videos/showcase-1.mp4", label: "Unidad dental en operación" },
-  { src: "/videos/showcase-2.mp4", label: "Equipamiento odontológico premium" },
+  { src: "/videos/showcase-1.mp4", label: "Modelo S500" },
+  { src: "/videos/showcase-2.mp4", label: "Modelo A400" },
 ];
 
 export function VideoShowcase() {
