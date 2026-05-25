@@ -158,20 +158,6 @@ const products = [
     ],
   },
   {
-    img: pColibri,
-    name: "Unidad Dental A400 Colibrí",
-    tag: "Edición especial",
-    desc: "Modelo multifuncional de alta gama con control táctil, cargador inalámbrico, motores silenciosos y componentes premium enfocados en comodidad, higiene y rendimiento.",
-    highlights: [
-      "Diseño premium multifuncional",
-      "Control touch",
-      "Reflector LED inteligente",
-      "Sistema de desinfección",
-      "Visor de rayos X integrado",
-      "Garantía de 18 meses en repuestos",
-    ],
-  },
-  {
     img: pS500,
     images: [pS500, s500d1, s500d2, s500d3, s500d4, s500d5, s500d6, s500d7, s500d8, s500d9],
     name: "Unidad Dental S500 Alta Gama",
