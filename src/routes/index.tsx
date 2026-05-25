@@ -134,6 +134,7 @@ const products = [
     images: [pA300, a300d1, a300d2, a300d3, a300d4, a300d5, a300d6, a300d7],
     name: "Unidad Dental A300",
     tag: "Línea avanzada",
+    catalog: "/catalogs/CATALOGO_A300.pdf",
     desc: "Experiencia avanzada para clínicas modernas: doble bandeja de trabajo, sistema de agua dual, controles inteligentes y diseño optimizado para procedimientos odontológicos profesionales.",
     highlights: [
       "Doble bandeja de trabajo",
