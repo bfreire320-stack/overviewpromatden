@@ -368,26 +368,34 @@ function Home() {
             </Reveal>
 
             <Reveal delay={500}>
-              <div className="mt-16 grid grid-cols-3 gap-6 max-w-xl">
+              <div className="mt-16 grid grid-cols-3 gap-6 max-w-2xl">
                 {[
-                  { k: "+500", v: "Unidades instaladas" },
-                  { k: "+13", v: "Años de experiencia" },
-                  { k: "8", v: "Regiones atendidas" },
-                ].map((s) => (
-                  <div key={s.k}>
-                    <div
-                      className="text-3xl md:text-4xl font-display font-bold text-white"
-                      style={{ textShadow: "0 2px 16px rgba(2, 8, 30, 0.4)" }}
-                    >
-                      {s.k}
-                    </div>
-                    <div className="text-xs uppercase tracking-widest text-white/70 mt-1">
+                  { k: "+500", v: "Unidades instaladas", sub: "En los últimos 3 años" },
+                  { k: "+20", v: "Años de experiencia" },
+                  { k: "", v: "Atención en todo el Perú" },
+                ].map((s, i) => (
+                  <div key={i}>
+                    {s.k && (
+                      <div
+                        className="text-3xl md:text-4xl font-display font-bold text-white"
+                        style={{ textShadow: "0 2px 16px rgba(2, 8, 30, 0.5)" }}
+                      >
+                        {s.k}
+                      </div>
+                    )}
+                    <div className={`text-xs uppercase tracking-widest text-white/85 ${s.k ? "mt-1" : "text-base md:text-lg normal-case tracking-tight font-display font-semibold text-white"}`}>
                       {s.v}
                     </div>
+                    {s.sub && (
+                      <div className="text-[11px] uppercase tracking-widest text-white/60 mt-1">
+                        {s.sub}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
             </Reveal>
+
           </div>
         </div>
       </section>
