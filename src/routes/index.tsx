@@ -134,6 +134,7 @@ const products = [
     images: [pA300, a300d1, a300d2, a300d3, a300d4, a300d5, a300d6, a300d7],
     name: "Unidad Dental A300",
     tag: "Línea avanzada",
+    catalog: "/catalogs/CATALOGO_A300.pdf",
     desc: "Experiencia avanzada para clínicas modernas: doble bandeja de trabajo, sistema de agua dual, controles inteligentes y diseño optimizado para procedimientos odontológicos profesionales.",
     highlights: [
       "Doble bandeja de trabajo",
@@ -149,6 +150,7 @@ const products = [
     images: [pA400, a400d1, a400d2, a400d3, a400d4, a400d5, a400d6, a400d7],
     name: "Unidad Dental A400",
     tag: "Línea premium",
+    catalog: "/catalogs/CATALOGO_A400.pdf",
     desc: "Unidad dental premium con control táctil en plexiglass, sistema de desinfección automática y múltiples funciones inteligentes. Tecnología, comodidad y estética moderna en un solo equipo.",
     highlights: [
       "Control táctil inteligente",
@@ -164,6 +166,7 @@ const products = [
     images: [pS500, s500d1, s500d2, s500d3, s500d4, s500d5, s500d6, s500d7, s500d8, s500d9],
     name: "Unidad Dental S500 Alta Gama",
     tag: "Alta gama",
+    catalog: "/catalogs/CATALOGO_S500.pdf",
     desc: "Línea premium de equipamiento odontológico con acabados modernos, control táctil y máxima comodidad para clínicas de alta exigencia.",
     highlights: [
       "Línea alta gama",
