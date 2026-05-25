@@ -150,6 +150,7 @@ const products = [
     images: [pA400, a400d1, a400d2, a400d3, a400d4, a400d5, a400d6, a400d7],
     name: "Unidad Dental A400",
     tag: "Línea premium",
+    catalog: "/catalogs/CATALOGO_A400.pdf",
     desc: "Unidad dental premium con control táctil en plexiglass, sistema de desinfección automática y múltiples funciones inteligentes. Tecnología, comodidad y estética moderna en un solo equipo.",
     highlights: [
       "Control táctil inteligente",
