@@ -387,7 +387,7 @@ function Home() {
                       {s.v}
                     </div>
                     {s.sub && (
-                      <div className="text-[11px] uppercase tracking-widest text-white/60 mt-1">
+                      <div className="text-sm md:text-base uppercase tracking-wider text-white/90 font-semibold mt-1.5">
                         {s.sub}
                       </div>
                     )}
