@@ -166,6 +166,7 @@ const products = [
     images: [pS500, s500d1, s500d2, s500d3, s500d4, s500d5, s500d6, s500d7, s500d8, s500d9],
     name: "Unidad Dental S500 Alta Gama",
     tag: "Alta gama",
+    catalog: "/catalogs/CATALOGO_S500.pdf",
     desc: "Línea premium de equipamiento odontológico con acabados modernos, control táctil y máxima comodidad para clínicas de alta exigencia.",
     highlights: [
       "Línea alta gama",
