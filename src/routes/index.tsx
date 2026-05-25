@@ -62,6 +62,15 @@ import a400d4 from "@/assets/a400-detail-4.png";
 import a400d5 from "@/assets/a400-detail-5.png";
 import a400d6 from "@/assets/a400-detail-6.png";
 import a400d7 from "@/assets/a400-detail-7.png";
+import s500d1 from "@/assets/s500-detail-1.png";
+import s500d2 from "@/assets/s500-detail-2.png";
+import s500d3 from "@/assets/s500-detail-3.png";
+import s500d4 from "@/assets/s500-detail-4.png";
+import s500d5 from "@/assets/s500-detail-5.png";
+import s500d6 from "@/assets/s500-detail-6.png";
+import s500d7 from "@/assets/s500-detail-7.png";
+import s500d8 from "@/assets/s500-detail-8.png";
+import s500d9 from "@/assets/s500-detail-9.png";
 import { ProductGallery } from "@/components/ProductGallery";
 import g1 from "@/assets/gallery-1.jpg";
 import g2 from "@/assets/gallery-2.jpg";
@@ -164,6 +173,7 @@ const products = [
   },
   {
     img: pS500,
+    images: [pS500, s500d1, s500d2, s500d3, s500d4, s500d5, s500d6, s500d7, s500d8, s500d9],
     name: "Unidad Dental S500 Alta Gama",
     tag: "Alta gama",
     desc: "Línea premium de equipamiento odontológico con acabados modernos, control táctil y máxima comodidad para clínicas de alta exigencia.",
