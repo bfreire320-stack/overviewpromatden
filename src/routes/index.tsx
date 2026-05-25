@@ -435,7 +435,7 @@ function Home() {
                 <div className="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-elegant p-6 max-w-[220px]">
                   <div className="text-4xl font-display font-bold text-gradient">+500</div>
                   <div className="text-sm text-muted-foreground mt-1">
-                    Unidades dentales instaladas en el Perú
+                    Unidades dentales instaladas en los últimos 3 años
                   </div>
                 </div>
               </div>
