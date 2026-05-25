@@ -300,14 +300,14 @@ function Home() {
           />
           {/* Cinematic layered gradient overlay */}
           {/* Bottom-to-top fade for immersion */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.12_0.08_260)]/80 via-transparent to-[oklch(0.12_0.08_260)]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.12_0.08_260)]/70 via-transparent to-[oklch(0.12_0.08_260)]/20" />
           {/* Left side text-safe darkening */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.12_0.08_260)]/75 via-[oklch(0.12_0.08_260)]/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.12_0.08_260)]/65 via-[oklch(0.12_0.08_260)]/25 to-transparent" />
           {/* Soft vignette */}
           <div
             className="absolute inset-0"
             style={{
-              background: "radial-gradient(ellipse at 65% 45%, transparent 0%, transparent 35%, rgba(2, 8, 30, 0.55) 100%)",
+              background: "radial-gradient(ellipse at 65% 45%, transparent 0%, transparent 40%, rgba(2, 8, 30, 0.45) 100%)",
             }}
           />
           {/* Subtle blur transition at bottom */}
