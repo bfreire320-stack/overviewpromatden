@@ -117,6 +117,7 @@ const products = [
     images: [pA200, a200d1, a200d2, a200d3, a200d4, a200d5, a200d6],
     name: "Unidad Dental A200",
     tag: "Línea esencial",
+    catalog: "/catalogs/CATALOGO_A200.pdf",
     desc: "Unidad dental moderna diseñada para clínicas odontológicas que buscan funcionalidad, comodidad y eficiencia operativa. Reflector LED dual de 8 focos, escupidera giratoria, pedal multifuncional y sistema ergonómico premium.",
     highlights: [
       "Reflector LED dual con sensor",
