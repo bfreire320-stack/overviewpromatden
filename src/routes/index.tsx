@@ -572,7 +572,21 @@ function Home() {
                     <div className="text-[10px] tracking-[0.2em] uppercase text-[oklch(0.62_0.18_220)] font-medium">
                       {p.tag}
                     </div>
-                    <h3 className="mt-2 text-xl font-display font-semibold">{p.name}</h3>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+                      <h3 className="text-xl font-display font-semibold">{p.name}</h3>
+                      {(p as any).catalog && (
+                        <a
+                          href={(p as any).catalog}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/25 bg-primary/5 text-primary text-[11px] font-medium tracking-wide hover:bg-primary hover:text-primary-foreground hover:border-primary hover:shadow-[0_0_20px_-4px_oklch(0.62_0.18_220_/_0.5)] transition-all duration-300"
+                        >
+                          <FileText size={12} className="opacity-80" />
+                          Conoce más aquí
+                          <ArrowRight size={11} className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+                        </a>
+                      )}
+                    </div>
                     <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                       {p.desc}
                     </p>
