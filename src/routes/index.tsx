@@ -238,7 +238,7 @@ const gallery = [
   { img: g1, title: "Instalación Unidad Dental A300", location: "Cusco" },
   { img: g8, title: "Proyecto Integral de Clínica", location: "Chiclayo" },
   { img: g7, title: "Equipamiento Odontológico Completo", location: "Piura" },
-  { img: g6, title: "Unidad Dental Colibrí — Edición especial", location: "Lima" },
+  
 ];
 
 const reasons = [
