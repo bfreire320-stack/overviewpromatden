@@ -601,8 +601,22 @@ function Home() {
                     <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                       {p.desc}
                     </p>
+                    {(p as any).featured && (
+                      <div className="mt-4 rounded-2xl p-4 bg-gradient-to-br from-[oklch(0.62_0.18_220_/_0.08)] to-[oklch(0.62_0.18_220_/_0.02)] border border-[oklch(0.62_0.18_220_/_0.25)] shadow-[0_0_24px_-12px_oklch(0.62_0.18_220_/_0.6)]">
+                        <div className="flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase font-semibold text-[oklch(0.62_0.18_220)]">
+                          <Sparkles size={12} />
+                          Diferenciador premium
+                        </div>
+                        <div className="mt-1.5 text-sm font-display font-semibold text-foreground">
+                          {(p as any).featured.title}
+                        </div>
+                        <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                          {(p as any).featured.text}
+                        </p>
+                      </div>
+                    )}
                     <ul className="mt-5 space-y-2 flex-1">
-                      {p.highlights.slice(0, 4).map((h) => (
+                      {p.highlights.slice(0, (p as any).featured ? 6 : 4).map((h) => (
                         <li key={h} className="flex items-start gap-2 text-sm text-foreground/80">
                           <CheckCircle2 size={15} className="text-[oklch(0.62_0.18_220)] mt-0.5 shrink-0" />
                           <span>{h}</span>
