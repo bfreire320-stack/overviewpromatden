@@ -106,7 +106,7 @@ export const Route = createFileRoute("/")({
 const services = [
   { icon: ShoppingBag, title: "Venta de Unidades Dentales", desc: "Equipos JOINCHAMP de alta gama con respaldo y garantía oficial." },
   { icon: Building2, title: "Implementación de Clínicas", desc: "Proyectos llave en mano para clínicas modernas en todo el Perú." },
-  { icon: Cog, title: "Instalación Profesional", desc: "Técnicos certificados con experiencia en más de 500 instalaciones." },
+  { icon: Cog, title: "Instalación Profesional", desc: "Técnicos capacitados por la marca JoinChamp." },
   { icon: Wrench, title: "Mantenimiento Técnico", desc: "Servicio preventivo y correctivo que prolonga la vida útil de tu equipo." },
   { icon: Headphones, title: "Soporte Especializado", desc: "Asesoría continua post-venta con tiempos de respuesta inmediatos." },
   { icon: FileSearch, title: "Cotizaciones Personalizadas", desc: "Diseñamos una propuesta a la medida de tu clínica y presupuesto." },
