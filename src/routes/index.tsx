@@ -24,6 +24,7 @@ import {
   PackageCheck,
   BookOpen,
   FileText,
+  Sparkles,
 } from "lucide-react";
 import logo from "@/assets/logo-promatden.png";
 import { Navbar } from "@/components/Navbar";
@@ -36,7 +37,8 @@ import { VideoShowcase } from "@/components/VideoShowcase";
 import heroClinic from "@/assets/hero-clinic.jpg";
 import pA200 from "@/assets/product-a200.png";
 import pA300 from "@/assets/product-a300.png";
-import pA400 from "@/assets/product-a400.png";
+import a400ColibriHero from "@/assets/a400-colibri-hero.png.asset.json";
+const pA400 = a400ColibriHero.url;
 
 import pS500 from "@/assets/product-s500.png";
 import pAutoclave from "@/assets/product-autoclave.png";
@@ -148,17 +150,24 @@ const products = [
   {
     img: pA400,
     images: [pA400, a400d1, a400d2, a400d3, a400d4, a400d5, a400d6, a400d7],
-    name: "Unidad Dental A400",
+    name: "Unidad Dental A400 Colibrí",
     tag: "Línea premium",
     catalog: "/catalogs/CATALOGO_A400.pdf",
-    desc: "Unidad dental premium con control táctil en plexiglass, sistema de desinfección automática y múltiples funciones inteligentes. Tecnología, comodidad y estética moderna en un solo equipo.",
+    desc: "Unidad dental premium diseñada para clínicas odontológicas que buscan máxima tecnología, ergonomía y eficiencia operativa. Su principal diferenciador es el control inteligente mediante Tablet integrada, permitiendo gestionar funciones clínicas, posiciones del sillón y configuraciones avanzadas desde una interfaz moderna e intuitiva.",
+    featured: {
+      title: "Control total mediante Tablet",
+      text: "Tablet integrada para control inteligente de funciones clínicas y configuraciones avanzadas.",
+    },
     highlights: [
-      "Control táctil inteligente",
-      "Sistema de desinfección automática",
-      "Reflector LED dual de 8 focos",
-      "Cargador inalámbrico",
-      "Pantalla digital",
-      "Escupidera giratoria desmontable",
+      "Control inteligente mediante Tablet",
+      "Reflector LED de alta potencia",
+      "Múltiples memorias de posición",
+      "Sistema ergonómico premium",
+      "Bandeja odontológica de acero inoxidable",
+      "Escupidera cerámica giratoria",
+      "Pedal multifuncional avanzado",
+      "Tecnología de última generación",
+      "Diseño premium para clínicas modernas",
     ],
   },
   {
@@ -593,8 +602,22 @@ function Home() {
                     <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                       {p.desc}
                     </p>
+                    {(p as any).featured && (
+                      <div className="mt-4 rounded-2xl p-4 bg-gradient-to-br from-[oklch(0.62_0.18_220_/_0.08)] to-[oklch(0.62_0.18_220_/_0.02)] border border-[oklch(0.62_0.18_220_/_0.25)] shadow-[0_0_24px_-12px_oklch(0.62_0.18_220_/_0.6)]">
+                        <div className="flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase font-semibold text-[oklch(0.62_0.18_220)]">
+                          <Sparkles size={12} />
+                          Diferenciador premium
+                        </div>
+                        <div className="mt-1.5 text-sm font-display font-semibold text-foreground">
+                          {(p as any).featured.title}
+                        </div>
+                        <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                          {(p as any).featured.text}
+                        </p>
+                      </div>
+                    )}
                     <ul className="mt-5 space-y-2 flex-1">
-                      {p.highlights.slice(0, 4).map((h) => (
+                      {p.highlights.slice(0, (p as any).featured ? 6 : 4).map((h) => (
                         <li key={h} className="flex items-start gap-2 text-sm text-foreground/80">
                           <CheckCircle2 size={15} className="text-[oklch(0.62_0.18_220)] mt-0.5 shrink-0" />
                           <span>{h}</span>
