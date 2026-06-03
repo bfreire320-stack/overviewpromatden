@@ -24,6 +24,7 @@ import {
   PackageCheck,
   BookOpen,
   FileText,
+  Sparkles,
 } from "lucide-react";
 import logo from "@/assets/logo-promatden.png";
 import { Navbar } from "@/components/Navbar";
