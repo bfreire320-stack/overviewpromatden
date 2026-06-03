@@ -151,9 +151,25 @@ const products = [
   {
     img: pA400,
     images: [pA400, a400d1, a400d2, a400d3, a400d4, a400d5, a400d6, a400d7],
-    name: "Unidad Dental A400 Colibrí",
+    name: "Unidad Dental A400",
     tag: "Línea premium",
     catalog: "/catalogs/CATALOGO_A400.pdf",
+    desc: "Unidad dental premium con control táctil en plexiglass, sistema de desinfección automática y múltiples funciones inteligentes. Tecnología, comodidad y estética moderna en un solo equipo.",
+    highlights: [
+      "Control táctil inteligente",
+      "Sistema de desinfección automática",
+      "Reflector LED dual de 8 focos",
+      "Cargador inalámbrico",
+      "Pantalla digital",
+      "Escupidera giratoria desmontable",
+    ],
+  },
+  {
+    img: pA400Colibri,
+    images: [pA400Colibri],
+    name: "Unidad Dental A400 Colibrí",
+    tag: "Línea premium",
+    catalog: "/catalogs/CATALOGO_A400_COLIBRI.pdf",
     desc: "Unidad dental premium diseñada para clínicas odontológicas que buscan máxima tecnología, ergonomía y eficiencia operativa. Su principal diferenciador es el control inteligente mediante Tablet integrada, permitiendo gestionar funciones clínicas, posiciones del sillón y configuraciones avanzadas desde una interfaz moderna e intuitiva.",
     featured: {
       title: "Control total mediante Tablet",
