@@ -37,8 +37,9 @@ import { VideoShowcase } from "@/components/VideoShowcase";
 import heroClinic from "@/assets/hero-clinic.jpg";
 import pA200 from "@/assets/product-a200.png";
 import pA300 from "@/assets/product-a300.png";
+import pA400 from "@/assets/product-a400.png";
 import a400ColibriHero from "@/assets/a400-colibri-hero.png.asset.json";
-const pA400 = a400ColibriHero.url;
+const pA400Colibri = a400ColibriHero.url;
 
 import pS500 from "@/assets/product-s500.png";
 import pAutoclave from "@/assets/product-autoclave.png";
