@@ -45,7 +45,7 @@ import pRvg from "@/assets/product-rvg.png";
 import pXray from "@/assets/product-xray.png";
 import a200d1 from "@/assets/a200-detail-1.png";
 import a200d2 from "@/assets/a200-detail-2.png";
-import a200d3 from "@/assets/a200-detail-3.png";
+
 import a200d4 from "@/assets/a200-detail-4.png";
 import a200d5 from "@/assets/a200-detail-5.png";
 import a200d6 from "@/assets/a200-detail-6.png";
@@ -115,7 +115,7 @@ const services = [
 const products = [
   {
     img: pA200,
-    images: [pA200, a200d1, a200d2, a200d3, a200d4, a200d5, a200d6],
+    images: [pA200, a200d1, a200d2, a200d4, a200d5, a200d6],
     name: "Unidad Dental A200",
     tag: "Línea esencial",
     catalog: "/catalogs/CATALOGO_A200.pdf",
