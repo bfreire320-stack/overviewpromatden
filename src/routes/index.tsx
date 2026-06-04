@@ -25,6 +25,7 @@ import {
   BookOpen,
   FileText,
   Sparkles,
+  Armchair,
 } from "lucide-react";
 import logo from "@/assets/logo-promatden.png";
 import { Navbar } from "@/components/Navbar";
@@ -171,6 +172,7 @@ const products = [
     featured: {
       title: "Control total mediante Tablet",
       text: "Tablet integrada para control inteligente de funciones clínicas y configuraciones avanzadas.",
+      icon: Sparkles,
     },
     highlights: [
       "Control inteligente mediante Tablet",
@@ -191,6 +193,11 @@ const products = [
     tag: "Alta gama",
     catalog: "/catalogs/CATALOGO_S500.pdf",
     desc: "Línea premium de equipamiento odontológico con acabados modernos, control táctil y máxima comodidad para clínicas de alta exigencia.",
+    featured: {
+      title: "Máximo confort para jornadas prolongadas",
+      text: "Sillón odontológico de alta gama con acolchado premium de alta densidad y tapizado en cuero de calidad superior, diseñado para brindar mayor comodidad al paciente durante tratamientos prolongados y una experiencia más elegante para clínicas modernas.",
+      icon: Armchair,
+    },
     highlights: [
       "Línea alta gama",
       "Movimiento sincronizado suave",
@@ -619,7 +626,10 @@ function Home() {
                     {(p as any).featured && (
                       <div className="mt-4 rounded-2xl p-4 bg-gradient-to-br from-[oklch(0.62_0.18_220_/_0.08)] to-[oklch(0.62_0.18_220_/_0.02)] border border-[oklch(0.62_0.18_220_/_0.25)] shadow-[0_0_24px_-12px_oklch(0.62_0.18_220_/_0.6)]">
                         <div className="flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase font-semibold text-[oklch(0.62_0.18_220)]">
-                          <Sparkles size={12} />
+                          {(() => {
+                            const IconComponent = (p as any).featured.icon || Sparkles;
+                            return <IconComponent size={12} />;
+                          })()}
                           Diferenciador premium
                         </div>
                         <div className="mt-1.5 text-sm font-display font-semibold text-foreground">
