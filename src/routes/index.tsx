@@ -172,6 +172,7 @@ const products = [
     featured: {
       title: "Control total mediante Tablet",
       text: "Tablet integrada para control inteligente de funciones clínicas y configuraciones avanzadas.",
+      icon: Sparkles,
     },
     highlights: [
       "Control inteligente mediante Tablet",
@@ -192,6 +193,11 @@ const products = [
     tag: "Alta gama",
     catalog: "/catalogs/CATALOGO_S500.pdf",
     desc: "Línea premium de equipamiento odontológico con acabados modernos, control táctil y máxima comodidad para clínicas de alta exigencia.",
+    featured: {
+      title: "Máximo confort para jornadas prolongadas",
+      text: "Sillón odontológico de alta gama con acolchado premium de alta densidad y tapizado en cuero de calidad superior, diseñado para brindar mayor comodidad al paciente durante tratamientos prolongados y una experiencia más elegante para clínicas modernas.",
+      icon: Armchair,
+    },
     highlights: [
       "Línea alta gama",
       "Movimiento sincronizado suave",
