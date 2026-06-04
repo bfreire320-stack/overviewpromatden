@@ -131,7 +131,7 @@ const products = [
   },
   {
     img: pA300,
-    images: [pA300, a300d1, a300d2, a300d3, a300d4, a300d5, a300d6, a300d7],
+    images: [pA300, a300Console],
     name: "Unidad Dental A300",
     tag: "Línea avanzada",
     catalog: "/catalogs/CATALOGO_A300.pdf",
