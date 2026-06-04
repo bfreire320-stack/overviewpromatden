@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://overviewpromatden.lovable.app/sitemap.xml
+
