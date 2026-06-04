@@ -626,7 +626,10 @@ function Home() {
                     {(p as any).featured && (
                       <div className="mt-4 rounded-2xl p-4 bg-gradient-to-br from-[oklch(0.62_0.18_220_/_0.08)] to-[oklch(0.62_0.18_220_/_0.02)] border border-[oklch(0.62_0.18_220_/_0.25)] shadow-[0_0_24px_-12px_oklch(0.62_0.18_220_/_0.6)]">
                         <div className="flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase font-semibold text-[oklch(0.62_0.18_220)]">
-                          <Sparkles size={12} />
+                          {(() => {
+                            const IconComponent = (p as any).featured.icon || Sparkles;
+                            return <IconComponent size={12} />;
+                          })()}
                           Diferenciador premium
                         </div>
                         <div className="mt-1.5 text-sm font-display font-semibold text-foreground">
