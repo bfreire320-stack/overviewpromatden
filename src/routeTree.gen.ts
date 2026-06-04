@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SitemapXmlRouteImport } from './routes/sitemap.xml'
 import { Route as ApiPublicReclamoRouteImport } from './routes/api/public/reclamo'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapXmlRoute = SitemapXmlRouteImport.update({
+  id: '/sitemap/xml',
+  path: '/sitemap/xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicReclamoRoute = ApiPublicReclamoRouteImport.update({
@@ -31,30 +37,43 @@ const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/sitemap/xml': typeof SitemapXmlRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/reclamo': typeof ApiPublicReclamoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/sitemap/xml': typeof SitemapXmlRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/reclamo': typeof ApiPublicReclamoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/sitemap/xml': typeof SitemapXmlRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/reclamo': typeof ApiPublicReclamoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/public/contact' | '/api/public/reclamo'
+  fullPaths:
+    | '/'
+    | '/sitemap/xml'
+    | '/api/public/contact'
+    | '/api/public/reclamo'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/public/contact' | '/api/public/reclamo'
-  id: '__root__' | '/' | '/api/public/contact' | '/api/public/reclamo'
+  to: '/' | '/sitemap/xml' | '/api/public/contact' | '/api/public/reclamo'
+  id:
+    | '__root__'
+    | '/'
+    | '/sitemap/xml'
+    | '/api/public/contact'
+    | '/api/public/reclamo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SitemapXmlRoute: typeof SitemapXmlRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicReclamoRoute: typeof ApiPublicReclamoRoute
 }
@@ -66,6 +85,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap/xml': {
+      id: '/sitemap/xml'
+      path: '/sitemap/xml'
+      fullPath: '/sitemap/xml'
+      preLoaderRoute: typeof SitemapXmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/reclamo': {
@@ -87,9 +113,20 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SitemapXmlRoute: SitemapXmlRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicReclamoRoute: ApiPublicReclamoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
