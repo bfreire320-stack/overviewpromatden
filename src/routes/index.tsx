@@ -36,7 +36,10 @@ import { VideoShowcase } from "@/components/VideoShowcase";
 
 import heroClinic from "@/assets/hero-clinic.jpg";
 import pA200 from "@/assets/product-a200.png";
-import pA300 from "@/assets/product-a300.png";
+import a300HeroAsset from "@/assets/a300-hero.jpeg.asset.json";
+import a300ConsoleAsset from "@/assets/a300-console.png.asset.json";
+const pA300 = a300HeroAsset.url;
+const a300Console = a300ConsoleAsset.url;
 import pA400 from "@/assets/product-a400.png";
 import a400ColibriHero from "@/assets/a400-colibri-hero.png.asset.json";
 const pA400Colibri = a400ColibriHero.url;
@@ -52,13 +55,7 @@ import a200d2 from "@/assets/a200-detail-2.png";
 import a200d4 from "@/assets/a200-detail-4.png";
 import a200d5 from "@/assets/a200-detail-5.png";
 import a200d6 from "@/assets/a200-detail-6.png";
-import a300d1 from "@/assets/a300-detail-1.png";
-import a300d2 from "@/assets/a300-detail-2.png";
-import a300d3 from "@/assets/a300-detail-3.png";
-import a300d4 from "@/assets/a300-detail-4.png";
-import a300d5 from "@/assets/a300-detail-5.png";
-import a300d6 from "@/assets/a300-detail-6.png";
-import a300d7 from "@/assets/a300-detail-7.png";
+
 import a400d1 from "@/assets/a400-detail-1.png";
 import a400d2 from "@/assets/a400-detail-2.png";
 import a400d3 from "@/assets/a400-detail-3.png";
