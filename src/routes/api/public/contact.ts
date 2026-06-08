@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
 const GATEWAY_URL = 'https://connector-gateway.lovable.dev/resend'
-const RECIPIENT = 'bfreire320@gmail.com'
+const RECIPIENT = 'cesarespinoza@promatden.com'
 
 const ContactSchema = z.object({
   nombre: z.string().trim().min(1).max(100),
