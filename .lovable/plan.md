@@ -1,42 +1,55 @@
-# Diente flotante cinemático con scroll
+## Objetivo
+Habilitar el envío real de los formularios desde un `from` propio de `promatden.com`, para que los correos lleguen a `cesarespinoza@promatden.com` sin ser rechazados por Resend (modo testing).
 
-Agregar un elemento decorativo de diente premium que acompaña al usuario mientras hace scroll por toda la página, con estética Apple/médico de alta gama.
+---
 
-## Resultado visual
+## Parte 1 — Lo que tú haces en Resend (una sola vez)
 
-- Ilustración minimalista de un diente con apariencia glassmorphism: tonos blancos y azul muy claro, gradiente sutil, sombra suave y leve transparencia.
-- Glow tenue cian detrás del diente para profundidad.
-- Posición fija en pantalla, esquina derecha-media (desktop) / esquina inferior derecha pequeña (mobile), nunca tapando texto ni CTAs.
-- Tamaño contenido: ~140px desktop, ~70px mobile, opacidad ~0.55.
+1. Entra a https://resend.com/domains → **Add Domain**.
+2. Recomendado: usar un **subdominio dedicado** para envíos, no la raíz. Sugerencia: `send.promatden.com` (o `mail.promatden.com`). Esto protege la reputación del dominio principal y no interfiere con el correo corporativo que ya uses en `@promatden.com`.
+3. Resend te mostrará 3–4 registros DNS **generados específicamente para tu cuenta** (los valores son únicos, no se pueden inventar). Serán de estos tipos:
 
-```text
-┌──────────────────────────────┐
-│  contenido                   │
-│                              │
-│                       ░▓░   │ ← diente flotante
-│  contenido                   │
-└──────────────────────────────┘
-```
+   | Tipo  | Nombre (host)                 | Propósito                          |
+   |-------|-------------------------------|------------------------------------|
+   | MX    | `send`                        | Recepción de bounces (prio 10)     |
+   | TXT   | `send`                        | SPF (`v=spf1 include:amazonses.com ~all`) |
+   | TXT   | `resend._domainkey.send`      | DKIM (clave pública larga)         |
+   | TXT   | `_dmarc` (opcional, recomendado) | DMARC (`v=DMARC1; p=none;`)     |
 
-## Comportamiento de animación
+   Copia los valores **exactos** que te muestre Resend y pégalos en el panel DNS de tu proveedor (donde gestionas `promatden.com`).
 
-- Float idle: oscilación vertical lenta (~6s loop, ±10px) + rotación sutil (±4°).
-- Parallax de scroll: traslación vertical adicional proporcional al scrollY con `transform: translate3d` y easing por `lerp` en `requestAnimationFrame` (suavizado, no salta).
-- Parallax de mouse (solo desktop, fine pointer): leve desplazamiento (±8px) hacia el cursor con lerp.
-- Opacidad por sección: fade a 0 sobre el formulario de contacto y el footer (via IntersectionObserver) para no estorbar.
-- `prefers-reduced-motion`: desactiva parallax/float, deja el diente estático con opacidad reducida.
-- `pointer-events: none` para que nunca bloquee interacción.
+4. Espera la propagación (normalmente 5–30 min, hasta 72 h en el peor caso) y pulsa **Verify** en Resend hasta que el dominio aparezca como **Verified**.
 
-## Cambios en código
+5. Avísame cuando el estado sea **Verified**. (No hace falta API key nueva — la actual ya sirve una vez verificado el dominio.)
 
-- `src/components/FloatingTooth.tsx` (nuevo): componente cliente que renderiza un SVG inline de un diente estilizado con gradientes (white → light blue), filtro `backdrop-blur` y `drop-shadow`. Maneja scroll/mouse/IO con un solo `requestAnimationFrame` loop.
-- `src/routes/__root.tsx`: montar `<FloatingTooth />` dentro de `RootComponent`, fuera del `<Outlet />`, para que persista globalmente.
-- `src/styles.css`: agregar keyframes `tooth-float` y utilidad opcional `.glass-tooth` (background blur + border sutil) si hace falta.
+---
 
-## Detalles técnicos
+## Parte 2 — Cambio de código que aplico yo (al pasar a build mode)
 
-- SVG vectorial inline (sin assets externos) para nitidez y peso mínimo.
-- Un único `rAF` loop combina scroll offset + mouse offset + float idle.
-- `will-change: transform, opacity`; `z-index: 40` (debajo del FAB de WhatsApp que usa z-50).
-- Responsive: tamaño y posición vía clases Tailwind con breakpoint `md:`.
-- Tokens semánticos del design system (`--cyan`, `--primary`) para el gradiente y glow.
+Una vez confirmes “Verified”, edito únicamente los dos endpoints, cambiando el remitente. El destinatario ya es `cesarespinoza@promatden.com` y se queda igual.
+
+**`src/routes/api/public/contact.ts`**
+- `from: 'Promatden <onboarding@resend.dev>'` → `from: 'Promatden <no-reply@send.promatden.com>'`
+
+**`src/routes/api/public/reclamo.ts`**
+- `from: 'Promatden <onboarding@resend.dev>'` → `from: 'Promatden <no-reply@send.promatden.com>'`
+
+`reply_to` se mantiene apuntando al email del usuario que rellena el formulario, para que César pueda responder directamente desde su bandeja.
+
+Si prefieres otro buzón visible (p. ej. `contacto@send.promatden.com` o `formularios@…`) lo ajusto al momento de aplicar.
+
+---
+
+## Parte 3 — Verificación post-cambio
+
+1. Enviar el formulario de cotización y el de reclamos desde la web publicada.
+2. Revisar los logs del servidor para confirmar `200 OK` de Resend (sin `403 validation_error`).
+3. Confirmar recepción en `cesarespinoza@promatden.com` (revisar también spam la primera vez).
+
+---
+
+## Notas
+- **No** hace falta que César abra una cuenta propia de Resend; con verificar `promatden.com` en la cuenta actual es suficiente.
+- **No** se toca la API key (`RESEND_API_KEY` sigue igual).
+- **No** se toca el destinatario ni la lógica de los formularios.
+- Si en el futuro quieres separar facturación/propiedad, se puede migrar a una cuenta de Resend de César sin tocar el código (solo cambiar la API key).
