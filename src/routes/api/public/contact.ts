@@ -100,7 +100,7 @@ export const Route = createFileRoute('/api/public/contact')({
             'X-Connection-Api-Key': RESEND_API_KEY,
           },
           body: JSON.stringify({
-            from: 'Promatden <onboarding@resend.dev>',
+            from: 'Promatden <no-reply@send.promatden.com>',
             to: [RECIPIENT],
             reply_to: email,
             subject: `Nueva cotización — ${nombre}`,
