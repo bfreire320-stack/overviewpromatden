@@ -46,15 +46,23 @@ export const Route = createFileRoute('/api/public/reclamo')({
 
         const { nombre, dni, email, telefono, tipo, producto, detalle } = parsed.data
 
+        // Los campos PRODUCTO y ORIGEN en el Google Form son de tipo "Desplegable"
+        // y rechazan cualquier valor distinto a sus opciones predefinidas (Google
+        // devuelve 400 y descarta toda la respuesta). Mientras no se conviertan a
+        // "Respuesta corta", incluimos esa información dentro de DETALLE para no
+        // perder datos.
+        const detalleCompleto =
+          `Producto o servicio: ${producto}\n` +
+          `Origen: Web promatden.com — Libro de Reclamaciones\n\n` +
+          `Detalle:\n${detalle}`
+
         const body = new URLSearchParams({
           'entry.1527674551': tipo,
           'entry.1040707498': nombre,
           'entry.97868022': dni,
           'entry.788639953': email,
           'entry.1046872675': telefono,
-          'entry.780427952': producto,
-          'entry.365135164': detalle,
-          'entry.1803911142': 'Web promatden.com — Libro de Reclamaciones',
+          'entry.365135164': detalleCompleto,
           'entry.735531945': new Date().toISOString().slice(0, 10),
         })
 
