@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-const GATEWAY_URL = 'https://connector-gateway.lovable.dev/resend'
-const RECIPIENT = 'cesarespinoza@promatden.com'
+const FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLScVNnP-LK5sVwf9nE-S5lqGMyc8K4XTt1xjZlhYDBK_GY3pxQ/formResponse'
 
 const ContactSchema = z.object({
   nombre: z.string().trim().min(1).max(100),
@@ -13,15 +13,6 @@ const ContactSchema = z.object({
   // honeypot — must be empty
   website: z.string().max(0).optional().default(''),
 })
-
-function escapeHtml(s: string) {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
-}
 
 export const Route = createFileRoute('/api/public/contact')({
   server: {
@@ -55,65 +46,34 @@ export const Route = createFileRoute('/api/public/contact')({
 
         const { nombre, telefono, email, interes, proyecto } = parsed.data
 
-        const LOVABLE_API_KEY = process.env.LOVABLE_API_KEY
-        const RESEND_API_KEY = process.env.RESEND_API_KEY
-        if (!LOVABLE_API_KEY || !RESEND_API_KEY) {
-          console.error('Missing email credentials')
-          return new Response(
-            JSON.stringify({ error: 'Servicio de email no configurado' }),
-            { status: 500, headers: { 'Content-Type': 'application/json' } },
-          )
-        }
-
-        const html = `
-          <div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;max-width:560px">
-            <h2 style="margin:0 0 16px;font-size:20px">Nueva solicitud de cotización</h2>
-            <table style="border-collapse:collapse;width:100%;font-size:14px">
-              <tr><td style="padding:8px 0;color:#64748b;width:160px">Nombre</td><td style="padding:8px 0">${escapeHtml(nombre)}</td></tr>
-              <tr><td style="padding:8px 0;color:#64748b">Teléfono</td><td style="padding:8px 0">${escapeHtml(telefono)}</td></tr>
-              <tr><td style="padding:8px 0;color:#64748b">Correo</td><td style="padding:8px 0">${escapeHtml(email)}</td></tr>
-              <tr><td style="padding:8px 0;color:#64748b">Interés</td><td style="padding:8px 0">${escapeHtml(interes || '—')}</td></tr>
-            </table>
-            <h3 style="margin:24px 0 8px;font-size:15px">Mensaje / proyecto</h3>
-            <div style="white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:10px;font-size:14px;line-height:1.5">${escapeHtml(proyecto)}</div>
-            <p style="margin:24px 0 0;color:#94a3b8;font-size:12px">Enviado desde el formulario de promatden.com</p>
-          </div>
-        `
-
-        const text = [
-          'Nueva solicitud de cotización',
-          '',
-          `Nombre: ${nombre}`,
-          `Teléfono: ${telefono}`,
-          `Correo: ${email}`,
-          `Interés: ${interes || '—'}`,
-          '',
-          'Mensaje / proyecto:',
-          proyecto,
-        ].join('\n')
-
-        const res = await fetch(`${GATEWAY_URL}/emails`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
-            'X-Connection-Api-Key': RESEND_API_KEY,
-          },
-          body: JSON.stringify({
-            from: 'Promatden <no-reply@send.promatden.com>',
-            to: [RECIPIENT],
-            reply_to: email,
-            subject: `Nueva cotización — ${nombre}`,
-            html,
-            text,
-          }),
+        const body = new URLSearchParams({
+          'entry.175636472': nombre,
+          'entry.1103742791': telefono,
+          'entry.4909386': email,
+          'entry.1689247405': interes || '',
+          'entry.2050298893': proyecto,
+          'entry.913101827': 'Web promatden.com — Cotización',
+          'entry.1004263192': new Date().toISOString().slice(0, 10),
         })
 
-        const body = await res.json().catch(() => ({}))
-        if (!res.ok) {
-          console.error('Resend error', res.status, body)
+        try {
+          const res = await fetch(FORM_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body,
+          })
+
+          if (!res.ok) {
+            console.error('Google Forms error (contact)', res.status)
+            return new Response(
+              JSON.stringify({ error: 'No se pudo enviar el formulario' }),
+              { status: 502, headers: { 'Content-Type': 'application/json' } },
+            )
+          }
+        } catch (err) {
+          console.error('Google Forms fetch failed (contact)', err)
           return new Response(
-            JSON.stringify({ error: 'No se pudo enviar el email' }),
+            JSON.stringify({ error: 'No se pudo enviar el formulario' }),
             { status: 502, headers: { 'Content-Type': 'application/json' } },
           )
         }

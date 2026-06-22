@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-const GATEWAY_URL = 'https://connector-gateway.lovable.dev/resend'
-const RECIPIENT = 'cesarespinoza@promatden.com'
+const FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSfpj4uLN-S59iwIsVjmpV524G-hlm-kaIa7pmbbd9McgGFDgw/formResponse'
 
 const ReclamoSchema = z.object({
   nombre: z.string().trim().min(1).max(100),
@@ -14,15 +14,6 @@ const ReclamoSchema = z.object({
   detalle: z.string().trim().min(1).max(3000),
   website: z.string().max(0).optional().default(''),
 })
-
-function escapeHtml(s: string) {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
-}
 
 export const Route = createFileRoute('/api/public/reclamo')({
   server: {
@@ -55,67 +46,34 @@ export const Route = createFileRoute('/api/public/reclamo')({
 
         const { nombre, dni, email, telefono, tipo, producto, detalle } = parsed.data
 
-        const LOVABLE_API_KEY = process.env.LOVABLE_API_KEY
-        const RESEND_API_KEY = process.env.RESEND_API_KEY
-        if (!LOVABLE_API_KEY || !RESEND_API_KEY) {
-          console.error('Missing email credentials')
-          return new Response(
-            JSON.stringify({ error: 'Servicio de email no configurado' }),
-            { status: 500, headers: { 'Content-Type': 'application/json' } },
-          )
-        }
-
-        const html = `
-          <div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;max-width:580px">
-            <h2 style="margin:0 0 16px;font-size:20px">Nuevo Reclamo Web PROMATDEN</h2>
-            <table style="border-collapse:collapse;width:100%;font-size:14px">
-              <tr><td style="padding:8px 0;color:#64748b;width:180px">Tipo</td><td style="padding:8px 0;font-weight:600">${escapeHtml(tipo)}</td></tr>
-              <tr><td style="padding:8px 0;color:#64748b">Nombre</td><td style="padding:8px 0">${escapeHtml(nombre)}</td></tr>
-              <tr><td style="padding:8px 0;color:#64748b">DNI / Documento</td><td style="padding:8px 0">${escapeHtml(dni)}</td></tr>
-              <tr><td style="padding:8px 0;color:#64748b">Correo</td><td style="padding:8px 0">${escapeHtml(email)}</td></tr>
-              <tr><td style="padding:8px 0;color:#64748b">Teléfono</td><td style="padding:8px 0">${escapeHtml(telefono)}</td></tr>
-              <tr><td style="padding:8px 0;color:#64748b">Producto o servicio</td><td style="padding:8px 0">${escapeHtml(producto)}</td></tr>
-            </table>
-            <h3 style="margin:24px 0 8px;font-size:15px">Detalle</h3>
-            <div style="white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:10px;font-size:14px;line-height:1.5">${escapeHtml(detalle)}</div>
-            <p style="margin:24px 0 0;color:#94a3b8;font-size:12px">Libro de Reclamaciones — promatden.com</p>
-          </div>
-        `
-
-        const text = [
-          'Nuevo Reclamo Web PROMATDEN',
-          '',
-          `Tipo: ${tipo}`,
-          `Nombre: ${nombre}`,
-          `DNI / Documento: ${dni}`,
-          `Correo: ${email}`,
-          `Teléfono: ${telefono}`,
-          `Producto o servicio: ${producto}`,
-          '',
-          'Detalle:',
-          detalle,
-        ].join('\n')
-
-        const res = await fetch(`${GATEWAY_URL}/emails`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
-            'X-Connection-Api-Key': RESEND_API_KEY,
-          },
-          body: JSON.stringify({
-            from: 'Promatden <no-reply@send.promatden.com>',
-            to: [RECIPIENT],
-            reply_to: email,
-            subject: 'Nuevo Reclamo Web PROMATDEN',
-            html,
-            text,
-          }),
+        const body = new URLSearchParams({
+          'entry.1527674551': tipo,
+          'entry.1040707498': nombre,
+          'entry.97868022': dni,
+          'entry.788639953': email,
+          'entry.1046872675': telefono,
+          'entry.780427952': producto,
+          'entry.365135164': detalle,
+          'entry.1803911142': 'Web promatden.com — Libro de Reclamaciones',
+          'entry.735531945': new Date().toISOString().slice(0, 10),
         })
 
-        const body = await res.json().catch(() => ({}))
-        if (!res.ok) {
-          console.error('Resend error', res.status, body)
+        try {
+          const res = await fetch(FORM_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body,
+          })
+
+          if (!res.ok) {
+            console.error('Google Forms error (reclamo)', res.status)
+            return new Response(
+              JSON.stringify({ error: 'No se pudo enviar el reclamo' }),
+              { status: 502, headers: { 'Content-Type': 'application/json' } },
+            )
+          }
+        } catch (err) {
+          console.error('Google Forms fetch failed (reclamo)', err)
           return new Response(
             JSON.stringify({ error: 'No se pudo enviar el reclamo' }),
             { status: 502, headers: { 'Content-Type': 'application/json' } },

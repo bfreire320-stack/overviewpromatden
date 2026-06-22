@@ -1,55 +1,91 @@
-## Objetivo
-Habilitar el envío real de los formularios desde un `from` propio de `promatden.com`, para que los correos lleguen a `cesarespinoza@promatden.com` sin ser rechazados por Resend (modo testing).
+## Resultado de la inspección
+
+Ya extraje los `entry.<id>` reales de los dos formularios.
+
+### Form A — Cotización
+`https://docs.google.com/forms/d/e/1FAIpQLScVNnP-LK5sVwf9nE-S5lqGMyc8K4XTt1xjZlhYDBK_GY3pxQ/formResponse`
+
+| Campo web | Entry ID | Tipo en GForm |
+|---|---|---|
+| nombre    | `entry.175636472`  | Respuesta corta |
+| telefono  | `entry.1103742791` | Respuesta corta |
+| email     | `entry.4909386`    | Respuesta corta |
+| interes   | `entry.1689247405` | Respuesta corta |
+| proyecto  | `entry.2050298893` | Párrafo |
+| origen    | `entry.913101827`  | Párrafo |
+| fecha ISO | `entry.1004263192` | **Fecha (type 9)** ⚠️ |
+
+### Form B — Libro de Reclamaciones
+`https://docs.google.com/forms/d/e/1FAIpQLSfpj4uLN-S59iwIsVjmpV524G-hlm-kaIa7pmbbd9McgGFDgw/formResponse`
+
+| Campo web | Entry ID | Tipo en GForm |
+|---|---|---|
+| tipo      | `entry.1527674551` | Respuesta corta |
+| nombre    | `entry.1040707498` | Respuesta corta |
+| dni       | `entry.97868022`   | Respuesta corta |
+| email     | `entry.788639953`  | Respuesta corta |
+| telefono  | `entry.1046872675` | Respuesta corta |
+| producto  | `entry.780427952`  | **Desplegable (type 2)** ⚠️ |
+| detalle   | `entry.365135164`  | Párrafo |
+| origen    | `entry.1803911142` | **Desplegable (type 2)** ⚠️ |
+| fecha ISO | `entry.735531945`  | **Fecha (type 9)** ⚠️ |
+
+### ⚠️ Tres campos no coinciden con lo que pedimos
+Te pedí "Respuesta corta" para todos, pero Google Forms creó:
+- **Form A → FECHA DE ENVIO** como tipo **Fecha**
+- **Form B → PRDUCTO O SERVICIO** y **ORIGEN** como **Desplegable**
+- **Form B → FECHA DE ENVIO** como tipo **Fecha**
+
+Los campos de fecha y desplegable rechazan valores libres → Google descarta toda la respuesta silenciosamente (devuelve 200 igual). Hay dos caminos:
+
+**Opción 1 (recomendada, rápida):** edita los 3 campos en cada Form a **"Respuesta corta"** y dame OK. No necesitas regenerar el form ni cambiar URLs ni IDs — los `entry.<id>` se conservan al cambiar el tipo.
+
+**Opción 2:** los dejo así y en el código:
+- omito los campos `fecha` (no se enviarán; quedará vacía en la hoja).
+- envío `origen = "Web promatden.com"` y `producto = <valor del usuario>` aun sabiendo que si no coincide con una opción del desplegable, Google los descartará.
 
 ---
 
-## Parte 1 — Lo que tú haces en Resend (una sola vez)
+## Plan de implementación (al pasar a build mode, tras confirmar Opción 1 u Opción 2)
 
-1. Entra a https://resend.com/domains → **Add Domain**.
-2. Recomendado: usar un **subdominio dedicado** para envíos, no la raíz. Sugerencia: `send.promatden.com` (o `mail.promatden.com`). Esto protege la reputación del dominio principal y no interfiere con el correo corporativo que ya uses en `@promatden.com`.
-3. Resend te mostrará 3–4 registros DNS **generados específicamente para tu cuenta** (los valores son únicos, no se pueden inventar). Serán de estos tipos:
+### Parte 1 — `src/routes/api/public/contact.ts`
+- Reemplazo el bloque Resend (fetch al gateway) por:
+  ```ts
+  const body = new URLSearchParams({
+    'entry.175636472': nombre,
+    'entry.1103742791': telefono,
+    'entry.4909386': email,
+    'entry.1689247405': interes || '',
+    'entry.2050298893': proyecto,
+    'entry.913101827': 'Web promatden.com — Cotización',
+    'entry.1004263192': new Date().toISOString().slice(0,10), // YYYY-MM-DD
+  })
+  const res = await fetch(
+    'https://docs.google.com/forms/d/e/1FAIpQLScVNnP-LK5sVwf9nE-S5lqGMyc8K4XTt1xjZlhYDBK_GY3pxQ/formResponse',
+    { method: 'POST', headers: {'Content-Type':'application/x-www-form-urlencoded'}, body }
+  )
+  if (!res.ok) return new Response(JSON.stringify({error:'No se pudo enviar'}), {status:502, headers:{'Content-Type':'application/json'}})
+  return new Response(JSON.stringify({ok:true}), {status:200, headers:{'Content-Type':'application/json'}})
+  ```
+- Mantengo: validación Zod, honeypot, mensajes de error y códigos HTTP exactos que ya consume el frontend → **cero cambios visuales**.
+- Elimino el chequeo de `LOVABLE_API_KEY` / `RESEND_API_KEY` (ya no se usan en este flujo, pero **dejo las env vars intactas** en `.env` para reactivar Resend después).
 
-   | Tipo  | Nombre (host)                 | Propósito                          |
-   |-------|-------------------------------|------------------------------------|
-   | MX    | `send`                        | Recepción de bounces (prio 10)     |
-   | TXT   | `send`                        | SPF (`v=spf1 include:amazonses.com ~all`) |
-   | TXT   | `resend._domainkey.send`      | DKIM (clave pública larga)         |
-   | TXT   | `_dmarc` (opcional, recomendado) | DMARC (`v=DMARC1; p=none;`)     |
+### Parte 2 — `src/routes/api/public/reclamo.ts`
+Mismo patrón con los IDs de Form B. Mapeo de `tipo` (Reclamo/Queja), `producto`, `detalle`, etc. → `entry.*` correspondientes. `origen` → `"Web promatden.com — Libro de Reclamaciones"`.
 
-   Copia los valores **exactos** que te muestre Resend y pégalos en el panel DNS de tu proveedor (donde gestionas `promatden.com`).
+### Parte 3 — Sin tocar nada del frontend
+Los componentes del formulario siguen llamando a `/api/public/contact` y `/api/public/reclamo` con el mismo JSON y reciben la misma respuesta `{ok:true}` / `{error:...}`. El usuario final no nota nada.
 
-4. Espera la propagación (normalmente 5–30 min, hasta 72 h en el peor caso) y pulsa **Verify** en Resend hasta que el dominio aparezca como **Verified**.
+### Parte 4 — Verificación
+1. Envío POST de prueba a cada endpoint con `stack_modern--invoke-server-function`.
+2. Confirmas que aparece una fila nueva en cada Google Sheet vinculada.
+3. Pruebas manuales desde la web publicada.
 
-5. Avísame cuando el estado sea **Verified**. (No hace falta API key nueva — la actual ya sirve una vez verificado el dominio.)
-
----
-
-## Parte 2 — Cambio de código que aplico yo (al pasar a build mode)
-
-Una vez confirmes “Verified”, edito únicamente los dos endpoints, cambiando el remitente. El destinatario ya es `cesarespinoza@promatden.com` y se queda igual.
-
-**`src/routes/api/public/contact.ts`**
-- `from: 'Promatden <onboarding@resend.dev>'` → `from: 'Promatden <no-reply@send.promatden.com>'`
-
-**`src/routes/api/public/reclamo.ts`**
-- `from: 'Promatden <onboarding@resend.dev>'` → `from: 'Promatden <no-reply@send.promatden.com>'`
-
-`reply_to` se mantiene apuntando al email del usuario que rellena el formulario, para que César pueda responder directamente desde su bandeja.
-
-Si prefieres otro buzón visible (p. ej. `contacto@send.promatden.com` o `formularios@…`) lo ajusto al momento de aplicar.
-
----
-
-## Parte 3 — Verificación post-cambio
-
-1. Enviar el formulario de cotización y el de reclamos desde la web publicada.
-2. Revisar los logs del servidor para confirmar `200 OK` de Resend (sin `403 validation_error`).
-3. Confirmar recepción en `cesarespinoza@promatden.com` (revisar también spam la primera vez).
+### Reversión futura a Resend
+Cuando verifiques `send.promatden.com` en Resend, restauro los dos archivos al código Resend anterior (cambio de 1 sola sección por archivo). Las env vars siguen en `.env`.
 
 ---
 
-## Notas
-- **No** hace falta que César abra una cuenta propia de Resend; con verificar `promatden.com` en la cuenta actual es suficiente.
-- **No** se toca la API key (`RESEND_API_KEY` sigue igual).
-- **No** se toca el destinatario ni la lógica de los formularios.
-- Si en el futuro quieres separar facturación/propiedad, se puede migrar a una cuenta de Resend de César sin tocar el código (solo cambiar la API key).
+**Antes de aplicar, confírmame:**
+1. ¿Vas con la **Opción 1** (cambias los 3 campos a "Respuesta corta") o la **Opción 2** (los dejo y asumimos que campo fecha/desplegable queda vacío)?
+2. ¿El texto de `Origen` te sirve como `"Web promatden.com — Cotización"` y `"Web promatden.com — Libro de Reclamaciones"`, o prefieres otro?
