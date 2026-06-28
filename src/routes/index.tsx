@@ -133,7 +133,7 @@ const products = [
   {
     img: pA300,
     images: [pA300, a300Console],
-    name: "Unidad Dental ZC-S330",
+    name: "Unidad Dental A300",
     tag: "Línea avanzada",
     catalog: "/catalogs/CATALOGO_A300.pdf",
     desc: "Sillón dental eléctrico con tapizado azul y base blanca. Posición ultra-baja de 380 mm, posición más alta de 760 mm y capacidad de carga ≥180 kg. Diseño slim con soporte de cabezal de acero inoxidable patentado y respaldo metálico, pensado para brindar comodidad al paciente y facilitar la operación del odontólogo.",
