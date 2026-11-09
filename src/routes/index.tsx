@@ -329,6 +329,7 @@ function Home() {
     <div className="min-h-screen bg-background">
       <Navbar />
       <WhatsAppFloat />
+      <BbvaBanner className="mt-[72px] md:mt-[76px]" />
 
       {/* HERO */}
       <section

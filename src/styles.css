@@ -75,6 +75,10 @@
   --ring: oklch(0.36 0.17 262);
   --whatsapp: oklch(0.68 0.17 145);
   --whatsapp-foreground: oklch(0.99 0 0);
+  --bbva-navy: oklch(0.27 0.11 258);
+  --bbva-blue: oklch(0.42 0.17 256);
+  --bbva-sky: oklch(0.7 0.15 230);
+  --bbva-foreground: oklch(1 0 0);
 }
 
 .dark {
@@ -113,6 +117,11 @@
   .bg-gradient-cyan { background-image: var(--gradient-cyan); }
   .bg-gradient-hero { background-image: var(--gradient-hero); }
   .bg-gradient-soft { background-image: var(--gradient-soft); }
+  .bg-bbva-gradient { background-image: linear-gradient(90deg, var(--bbva-navy) 0%, var(--bbva-blue) 100%); }
+  .bg-bbva-accent { background-image: linear-gradient(120deg, var(--bbva-blue), var(--bbva-sky)); }
+  .bg-bbva-pill { background-color: var(--bbva-sky); }
+  .text-bbva-foreground { color: var(--bbva-foreground); }
+  .bg-bbva-foreground\/60 { background-color: color-mix(in oklab, var(--bbva-foreground) 60%, transparent); }
   .shadow-elegant { box-shadow: var(--shadow-elegant); }
   .shadow-card { box-shadow: var(--shadow-card); }
   .shadow-glow { box-shadow: var(--shadow-glow); }
