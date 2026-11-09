@@ -11,8 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SitemapXmlRouteImport } from './routes/sitemap.xml'
-import { Route as ApiPublicReclamoRouteImport } from './routes/api/public/reclamo'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
+import { Route as ApiPublicReclamoRouteImport } from './routes/api/public/reclamo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,14 +24,14 @@ const SitemapXmlRoute = SitemapXmlRouteImport.update({
   path: '/sitemap/xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicReclamoRoute = ApiPublicReclamoRouteImport.update({
-  id: '/api/public/reclamo',
-  path: '/api/public/reclamo',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
   id: '/api/public/contact',
   path: '/api/public/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicReclamoRoute = ApiPublicReclamoRouteImport.update({
+  id: '/api/public/reclamo',
+  path: '/api/public/reclamo',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -57,10 +57,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/sitemap/xml'
-    | '/api/public/contact'
-    | '/api/public/reclamo'
+    '/' | '/sitemap/xml' | '/api/public/contact' | '/api/public/reclamo'
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/sitemap/xml' | '/api/public/contact' | '/api/public/reclamo'
   id:
@@ -94,18 +91,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapXmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/reclamo': {
-      id: '/api/public/reclamo'
-      path: '/api/public/reclamo'
-      fullPath: '/api/public/reclamo'
-      preLoaderRoute: typeof ApiPublicReclamoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/contact': {
       id: '/api/public/contact'
       path: '/api/public/contact'
       fullPath: '/api/public/contact'
       preLoaderRoute: typeof ApiPublicContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/reclamo': {
+      id: '/api/public/reclamo'
+      path: '/api/public/reclamo'
+      fullPath: '/api/public/reclamo'
+      preLoaderRoute: typeof ApiPublicReclamoRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
