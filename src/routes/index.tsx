@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BbvaBanner } from "@/components/BbvaBanner";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowRight,
@@ -329,6 +330,7 @@ function Home() {
     <div className="min-h-screen bg-background">
       <Navbar />
       <WhatsAppFloat />
+      <BbvaBanner className="mt-[73px]" />
 
       {/* HERO */}
       <section
