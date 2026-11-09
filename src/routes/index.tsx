@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BbvaBanner } from "@/components/BbvaBanner";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowRight,
